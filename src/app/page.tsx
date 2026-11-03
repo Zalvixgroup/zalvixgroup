@@ -172,11 +172,11 @@ export default async function HomePage() {
                   ₹{cat.inspectionFee} Diagnosis
                 </span>
                 <Link
-                  href={`/services/${cat.slug}`}
-                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition"
+                  href={`/services/${cat.slug}#booking-lead-form`}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition active:scale-95 shadow-sm"
                 >
-                  <span>Book</span>
-                  <ArrowUpRight className="w-3 h-3 text-zinc-400" />
+                  <span>Book Visit</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
                 </Link>
               </div>
             </div>

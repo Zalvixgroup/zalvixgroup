@@ -135,7 +135,7 @@ export function ServiceSearchFilter({ categories }: ServiceSearchFilterProps) {
                   <span>Call Now</span>
                 </a>
                 <Link
-                  href={`/services/${cat.slug}`}
+                  href={`/services/${cat.slug}#booking-lead-form`}
                   className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition active:scale-95 shadow-sm"
                 >
                   <span>Book Visit</span>

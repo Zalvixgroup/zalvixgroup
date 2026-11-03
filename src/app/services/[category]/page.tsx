@@ -47,13 +47,14 @@ export async function generateMetadata({
         images: [
           {
             url: imageUrl,
-            width: 800,
-            height: 500,
+            width: 1200,
+            height: 630,
+            type: "image/jpeg",
             alt: `${category.name} in Gorakhpur - Zalvix Group`,
           },
         ],
         locale: "en_IN",
-        type: "article",
+        type: "website",
       },
       twitter: {
         card: "summary_large_image",
