@@ -32,7 +32,7 @@ export async function generateMetadata({
     if (!category) return { title: "Service Not Found" };
 
     const title = `${category.name} in Gorakhpur | ₹${category.inspectionFee} Inspection Doorstep Service`;
-    const description = `${category.aboutDescription || "Doorstep appliance repair across Gorakhpur."} Flat ₹${category.inspectionFee} fee (waived if repaired), 30-day warranty, 10-minute callback.`;
+    const description = `${category.aboutDescription || "Doorstep appliance repair across Gorakhpur."} Flat ₹${category.inspectionFee} fee (waived if repaired), 30-day warranty, quick confirmation.`;
     const imageUrl = category.thumbnailImage || "https://www.zalvixgroup.in/logo.png";
     const pageUrl = `https://www.zalvixgroup.in/services/${params.category}`;
 
@@ -162,9 +162,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               <span className="block text-[10px] text-zinc-400 mt-0.5">Doorstep warranty</span>
             </div>
             <div>
-              <span className="block text-[11px] font-mono text-zinc-400 mb-1">SLA Callback</span>
-              <span className="text-lg sm:text-xl font-bold font-mono">10 Mins</span>
-              <span className="block text-[10px] text-zinc-400 mt-0.5">Quick confirmation</span>
+              <span className="block text-[11px] font-mono text-zinc-400 mb-1">Callback</span>
+              <span className="text-lg sm:text-xl font-bold font-mono">Quick</span>
+              <span className="block text-[10px] text-zinc-400 mt-0.5">Same-day scheduling</span>
             </div>
           </div>
 

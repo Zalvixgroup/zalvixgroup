@@ -32,7 +32,7 @@ export function Footer({ areas = [], categories = [] }: FooterProps) {
               Precision doorstep home appliance service in Gorakhpur. Verified technicians, genuine spare parts, and 30-day guarantee.
             </p>
             <div className="text-[11px] font-mono text-zinc-500 space-y-1">
-              <div>SLA: 10-Minute Slot Confirmation</div>
+              <div>SLA: Quick Slot Confirmation</div>
               <div>Terms: 100% Pay Post-Service</div>
             </div>
           </div>

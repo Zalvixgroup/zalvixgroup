@@ -102,7 +102,7 @@ export default async function HomePage() {
             </div>
             <div className="px-2 sm:px-4">
               <span className="block font-mono text-xl sm:text-2xl font-bold text-zinc-950">
-                10 Mins
+                Quick
               </span>
               <span className="text-[11px] sm:text-xs text-zinc-500 font-medium">
                 Coordinator Callback
@@ -219,7 +219,7 @@ export default async function HomePage() {
                 Book Online or Call
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Pick your appliance and area. Our Gorakhpur coordinator calls within 10 minutes to verify your preferred time slot.
+                Pick your appliance and area. Our Gorakhpur coordinator calls promptly to verify your preferred time slot.
               </p>
             </div>
 
@@ -228,10 +228,10 @@ export default async function HomePage() {
                 02
               </span>
               <h3 className="text-sm sm:text-base font-bold text-white">
-                Expert Technician Arrives
+                Experienced Technician Arrives
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Background-verified technician reaches your address with genuine spares. Diagnosis conducted in front of you.
+                Skilled field technician reaches your address with diagnostic tools and quality spares. Inspection conducted right in front of you.
               </p>
             </div>
 
@@ -243,7 +243,7 @@ export default async function HomePage() {
                 Fixed, Tested & Pay Post-Service
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Appliance fixed with 30-day warranty. Diagnosis fee waived off. Pay via Cash or UPI only after you are 100% satisfied.
+                Appliance repaired and tested in your presence. 30-day warranty on workmanship & parts. Visiting fee waived on repair. Pay via Cash or UPI.
               </p>
             </div>
           </div>
@@ -324,7 +324,7 @@ export default async function HomePage() {
                 How fast can a technician reach my location?
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Once you submit a booking request, our central Gorakhpur coordinator calls within 10 minutes to verify your address and assign the nearest local technician for same-day doorstep service.
+                Once you submit a booking request, our central Gorakhpur coordinator calls you quickly to verify your address and assign the nearest available technician for same-day doorstep service.
               </p>
             </div>
           </div>
