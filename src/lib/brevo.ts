@@ -10,64 +10,105 @@ export interface BookingAlertPayload {
 
 export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
   const apiKey = process.env.BREVO_API_KEY;
-  const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
-  const senderEmail = process.env.SENDER_EMAIL || "notifications@gorakhpurrepairs.com";
-  const senderName = process.env.SENDER_NAME || "Gorakhpur Repairs Alert";
+  const adminEmailEnv = process.env.ADMIN_NOTIFICATION_EMAIL || "zalvixgroup@gmail.com,noreply@zalvixgroup.in";
+  const senderEmail = process.env.SENDER_EMAIL || "noreply@zalvixgroup.in";
+  const senderName = process.env.SENDER_NAME || "Zalvix Group";
 
-  if (!apiKey || !adminEmail) {
-    console.warn("Brevo API key or admin notification email not set. Skipping lead notification.");
+  if (!apiKey) {
+    console.warn("Brevo API key not configured. Skipping email dispatch.");
     return;
   }
+
+  // Parse comma-separated recipients
+  const recipients = adminEmailEnv
+    .split(",")
+    .map((e) => e.trim())
+    .filter((e) => e.length > 3 && e.includes("@"))
+    .map((email) => ({ email }));
+
+  if (recipients.length === 0) {
+    recipients.push({ email: "zalvixgroup@gmail.com" });
+  }
+
+  const cleanPhone = booking.phoneNumber.replace(/[^0-9]/g, "");
+  const whatsappUrl = `https://wa.me/91${cleanPhone}?text=Hello%20${encodeURIComponent(
+    booking.customerName
+  )},%20we%20received%20your%20booking%20#${booking.bookingId}%20for%20${encodeURIComponent(
+    booking.selectedSubService
+  )}%20at%20Zalvix%20Group.%20Our%20technician%20will%20visit%20your%20address%20shortly.`;
 
   const emailPayload = {
     sender: {
       name: senderName,
       email: senderEmail,
     },
-    to: [{ email: adminEmail }],
-    subject: `🚨 New Lead #${booking.bookingId}: ${booking.selectedSubService} - ${booking.gorakhpurArea}`,
+    to: recipients,
+    subject: `🚨 NEW BOOKING #${booking.bookingId}: ${booking.selectedSubService} - ${booking.gorakhpurArea}`,
     htmlContent: `
-      <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;">
-        <h2 style="color: #1d4ed8; margin-bottom: 8px;">New Doorstep Service Booking</h2>
-        <p style="background: #eff6ff; padding: 10px 14px; border-radius: 8px; font-weight: bold; color: #1e40af;">
-          Booking ID: #${booking.bookingId}
-        </p>
-        <table style="width: 100%; border-collapse: collapse; margin-top: 14px;">
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #09090b; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e4e4e7; border-radius: 12px; background: #ffffff;">
+        <div style="border-bottom: 2px solid #09090b; padding-bottom: 14px; margin-bottom: 16px;">
+          <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #71717a; font-weight: 600;">Zalvix Group Dispatch Alert</span>
+          <h2 style="font-size: 20px; font-weight: 800; color: #09090b; margin: 4px 0 0 0;">New Doorstep Service Booking</h2>
+        </div>
+
+        <div style="background: #f4f4f5; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <span style="font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: 1px; display: block;">Booking ID</span>
+            <strong style="font-size: 18px; color: #09090b; font-family: monospace;">#${booking.bookingId}</strong>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: 1px; display: block;">Visiting Fee</span>
+            <strong style="font-size: 14px; color: #09090b;">₹${booking.inspectionFee || 299} (Waived on repair)</strong>
+          </div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
           <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold; width: 140px;">Customer Name:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">${booking.customerName}</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; width: 140px; font-weight: 500;">Customer Name:</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 700;">${booking.customerName}</td>
           </tr>
           <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Mobile Number:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">
-              <a href="tel:${booking.phoneNumber}" style="color: #2563eb; text-decoration: none; font-weight: bold;">
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Mobile Number:</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">
+              <a href="tel:${booking.phoneNumber}" style="color: #09090b; text-decoration: underline; font-weight: 700;">
                 ${booking.phoneNumber}
               </a>
             </td>
           </tr>
           <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Service:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">${booking.selectedSubService}</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Appliance Service:</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 600;">${booking.selectedSubService}</td>
           </tr>
           <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Gorakhpur Area:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">${booking.gorakhpurArea}</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Gorakhpur Area:</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 600;">${booking.gorakhpurArea}</td>
           </tr>
           ${
             booking.fullAddress
               ? `<tr>
-                  <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Full Address:</td>
-                  <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">${booking.fullAddress}</td>
+                  <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Full Address:</td>
+                  <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">${booking.fullAddress}</td>
                 </tr>`
               : ""
           }
           <tr>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Inspection Fee:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">₹299 (Waived if service taken, Pay after service)</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Payment Terms:</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #166534; font-weight: 600;">Pay After Service (Cash / UPI)</td>
           </tr>
         </table>
-        <div style="margin-top: 20px; padding: 12px; background: #fef3c7; border-left: 4px solid #d97706; border-radius: 4px;">
-          <strong style="color: #92400e;">SLA Reminder:</strong> Please call customer within 10 minutes to confirm doorstep appointment.
+
+        <!-- Direct Action Buttons for Coordinator -->
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <a href="tel:${booking.phoneNumber}" style="flex: 1; text-align: center; background: #09090b; color: #ffffff; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-block;">
+            📞 Call Customer Now
+          </a>
+          <a href="${whatsappUrl}" style="flex: 1; text-align: center; background: #22c55e; color: #ffffff; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-block;">
+            💬 Open WhatsApp Chat
+          </a>
+        </div>
+
+        <div style="padding: 12px; background: #fefce8; border: 1px solid #fef08a; border-radius: 8px; font-size: 12px; color: #854d0e;">
+          <strong>Quick Action Required:</strong> Please call the customer immediately to confirm their doorstep time slot and assign the nearest Gorakhpur technician.
         </div>
       </div>
     `,
@@ -86,8 +127,11 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
     if (!res.ok) {
       const err = await res.text();
       console.error("Brevo API notification returned error status:", res.status, err);
+    } else {
+      console.log(`✅ Lead alert sent via Brevo for booking #${booking.bookingId} to:`, recipients.map(r => r.email).join(", "));
     }
   } catch (error) {
     console.error("Failed to send Brevo lead email alert:", error);
   }
 }
+
