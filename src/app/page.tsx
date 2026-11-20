@@ -9,6 +9,7 @@ import {
   Check,
   Phone,
 } from "lucide-react";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 export const dynamic = "force-dynamic";
 
@@ -67,13 +68,14 @@ export default async function HomePage() {
               <span>Book Doorstep Visit</span>
               <ArrowUpRight className="w-4 h-4 text-zinc-400" />
             </a>
-            <a
+            <TrackedCallButton
               href="tel:+917307310320"
+              source="Homepage Hero"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-zinc-300 bg-white text-zinc-950 font-medium text-xs sm:text-sm hover:bg-zinc-50 transition"
             >
               <Phone className="w-4 h-4 text-zinc-700" />
               <span>Call +91 73073 10320</span>
-            </a>
+            </TrackedCallButton>
           </div>
 
           {/* Quick Appliance Shortcut Pills */}
@@ -265,13 +267,14 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="flex items-center gap-3 w-full md:w-auto">
-            <a
+            <TrackedCallButton
               href="tel:+917307310320"
+              source="Homepage Bottom Banner"
               className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-zinc-950 text-white font-medium text-xs sm:text-sm hover:bg-zinc-800 transition"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>Call +91 73073 10320</span>
-            </a>
+            </TrackedCallButton>
           </div>
         </div>
       </section>

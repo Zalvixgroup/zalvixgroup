@@ -5,6 +5,7 @@ import { LeadCaptureForm } from "@/components/ui/LeadCaptureForm";
 import { ImageGallerySlider } from "@/components/ui/ImageGallerySlider";
 import { ReviewSection } from "@/components/ui/ReviewSection";
 import { Check, Phone, ArrowUpRight } from "lucide-react";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 interface ServiceDetailPageProps {
   params: {
@@ -174,13 +175,14 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Direct Support</p>
               <p className="text-xs sm:text-sm font-semibold text-zinc-900">Have questions before booking?</p>
             </div>
-            <a
+            <TrackedCallButton
               href="tel:+917307310320"
+              source={`Category Page: ${category.name}`}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-zinc-300 text-zinc-900 font-medium text-xs hover:bg-zinc-100 transition"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>+91 73073 10320</span>
-            </a>
+            </TrackedCallButton>
           </div>
 
           {/* Customer Reviews Section */}

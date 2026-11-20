@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, ArrowUpRight } from "lucide-react";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 interface FooterProps {
   areas?: { name: string }[];
@@ -75,13 +76,14 @@ export function Footer({ areas = [], categories = [] }: FooterProps) {
             <div className="space-y-3 text-xs">
               <div>
                 <span className="text-zinc-500 block mb-1">Helpline & Dispatch</span>
-                <a
+                <TrackedCallButton
                   href="tel:+917307310320"
+                  source="Footer Helpline"
                   className="font-mono text-sm text-white hover:underline flex items-center gap-1.5"
                 >
                   <Phone className="w-3.5 h-3.5 text-zinc-400" />
                   +91 73073 10320
-                </a>
+                </TrackedCallButton>
               </div>
               <div>
                 <span className="text-zinc-500 block mb-1">Official Email</span>

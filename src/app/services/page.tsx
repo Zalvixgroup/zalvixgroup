@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { ServiceSearchFilter } from "@/components/ui/ServiceSearchFilter";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 export const metadata: Metadata = {
   title: "All Home Appliance Repair Services in Gorakhpur",
@@ -70,12 +71,13 @@ export default async function ServicesListingPage() {
             If the same defect resurfaces within 30 days, re-inspection and resolution is free.
           </p>
         </div>
-        <a
+        <TrackedCallButton
           href="tel:+917307310320"
+          source="Services Catalog Guarantee Strip"
           className="px-4 py-2 rounded-full bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition flex-shrink-0"
         >
           Call Dispatch: +91 73073 10320
-        </a>
+        </TrackedCallButton>
       </div>
     </div>
   );

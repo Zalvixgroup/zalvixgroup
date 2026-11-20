@@ -7,6 +7,7 @@ import {
   MessageCircle,
   ArrowLeft,
 } from "lucide-react";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 export const metadata: Metadata = {
   title: "Booking Confirmed | Zalvix Group",
@@ -143,13 +144,14 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
           <MessageCircle className="w-4 h-4 text-zinc-300" />
           <span>WhatsApp Coordinator</span>
         </a>
-        <a
+        <TrackedCallButton
           href="tel:+917307310320"
+          source="Thank You Receipt Page"
           className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-zinc-300 text-zinc-900 font-medium text-xs hover:bg-zinc-100 transition"
         >
           <Phone className="w-4 h-4 text-zinc-600" />
           <span>Call Support</span>
-        </a>
+        </TrackedCallButton>
       </div>
 
       <div className="text-center">

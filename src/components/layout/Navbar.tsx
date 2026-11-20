@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, ArrowUpRight } from "lucide-react";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 export function Navbar() {
   return (
@@ -32,14 +33,15 @@ export function Navbar() {
 
         {/* Minimal Actions */}
         <div className="flex items-center gap-3 sm:gap-4">
-          <a
+          <TrackedCallButton
             href="tel:+917307310320"
+            source="Navbar Header"
             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-zinc-700 hover:text-zinc-950 font-medium text-xs sm:text-sm transition hover:bg-zinc-100"
           >
             <Phone className="w-3.5 h-3.5 text-zinc-900" />
             <span className="hidden md:inline font-mono text-xs">+91 73073 10320</span>
             <span className="md:hidden">Call</span>
-          </a>
+          </TrackedCallButton>
           <Link
             href="/services"
             className="group flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-950 text-white font-medium text-xs sm:text-sm hover:bg-zinc-800 transition active:scale-[0.98] shadow-sm"

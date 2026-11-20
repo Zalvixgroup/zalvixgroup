@@ -1,6 +1,7 @@
 "use client";
 
 import { MessageCircle, Phone, CalendarCheck } from "lucide-react";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 interface StickyMobileBarProps {
   onBookClick?: () => void;
@@ -36,13 +37,14 @@ export function StickyMobileBar({ onBookClick, bookingUrl = "/services" }: Stick
         </a>
 
         {/* Call Now */}
-        <a
+        <TrackedCallButton
           href="tel:+917307310320"
+          source="Sticky Mobile Bar"
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-zinc-100 text-zinc-900 font-semibold text-xs hover:bg-zinc-200 transition active:scale-95 border border-zinc-200"
         >
           <Phone className="w-4 h-4 mb-0.5 text-zinc-800" />
           <span>Call Now</span>
-        </a>
+        </TrackedCallButton>
 
         {/* Book Service */}
         <a

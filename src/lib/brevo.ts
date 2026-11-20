@@ -135,3 +135,82 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
   }
 }
 
+export interface CallAlertPayload {
+  pageUrl: string;
+  source: string;
+  timestamp: string;
+}
+
+export async function sendBrevoCallAlert(call: CallAlertPayload) {
+  const apiKey = process.env.BREVO_API_KEY;
+  const adminEmailEnv = process.env.ADMIN_NOTIFICATION_EMAIL || "zalvixgroup@gmail.com,noreply@zalvixgroup.in";
+  const senderEmail = process.env.SENDER_EMAIL || "noreply@zalvixgroup.in";
+  const senderName = process.env.SENDER_NAME || "Zalvix Group";
+
+  if (!apiKey) return;
+
+  const recipients = adminEmailEnv
+    .split(",")
+    .map((e) => e.trim())
+    .filter((e) => e.length > 3 && e.includes("@"))
+    .map((email) => ({ email }));
+
+  if (recipients.length === 0) {
+    recipients.push({ email: "zalvixgroup@gmail.com" });
+  }
+
+  const emailPayload = {
+    sender: {
+      name: senderName,
+      email: senderEmail,
+    },
+    to: recipients,
+    subject: `📞 CALL CLICK ALERT: Visitor clicked Call Button on [${call.source}]`,
+    htmlContent: `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #09090b; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e4e4e7; border-radius: 12px; background: #ffffff;">
+        <div style="border-bottom: 2px solid #09090b; padding-bottom: 14px; margin-bottom: 16px;">
+          <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #71717a; font-weight: 600;">Phone Dispatch Alert</span>
+          <h2 style="font-size: 20px; font-weight: 800; color: #09090b; margin: 4px 0 0 0;">Visitor Clicked Call Button</h2>
+        </div>
+
+        <p style="font-size: 13px; color: #52525b; margin-bottom: 16px;">
+          A website visitor has tapped your phone number <strong>+91 73073 10320</strong> to make an immediate call.
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;">
+          <tr>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; width: 140px; font-weight: 500;">Button Location:</td>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 700;">${call.source}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Page Visited:</td>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-family: monospace;">${call.pageUrl}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Click Time:</td>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">${call.timestamp}</td>
+          </tr>
+        </table>
+
+        <div style="padding: 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 12px; color: #1e40af;">
+          <strong>Action Reminder:</strong> Please check your phone for incoming calls from Gorakhpur customers right now.
+        </div>
+      </div>
+    `,
+  };
+
+  try {
+    await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "api-key": apiKey,
+      },
+      body: JSON.stringify(emailPayload),
+    });
+  } catch (error) {
+    console.error("Failed to send Brevo call click alert:", error);
+  }
+}
+
+

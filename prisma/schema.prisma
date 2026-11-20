@@ -98,3 +98,14 @@ model Review {
   @@index([categoryId])
   @@index([createdAt])
 }
+
+model CallLog {
+  id        String   @id @default(cuid())
+  pageUrl   String   @default("/")
+  source    String   @default("unknown")
+  userIp    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([source])
+}

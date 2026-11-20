@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Search, Phone, ArrowUpRight } from "lucide-react";
+import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
 
 interface SubServiceItem {
   id: string;
@@ -127,13 +128,14 @@ export function ServiceSearchFilter({ categories }: ServiceSearchFilterProps) {
 
               {/* Right Column: Actions */}
               <div className="w-full md:w-auto flex flex-row md:flex-col gap-2 pt-2 md:pt-0">
-                <a
+                <TrackedCallButton
                   href="tel:+917307310320"
+                  source={`Directory Card: ${cat.name}`}
                   className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-zinc-300 text-zinc-900 font-medium text-xs hover:bg-zinc-100 transition active:scale-95"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Now</span>
-                </a>
+                </TrackedCallButton>
                 <Link
                   href={`/services/${cat.slug}`}
                   className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition active:scale-95 shadow-sm"
