@@ -9,24 +9,25 @@
                 "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80",
                 "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"
             ],
-            "rating": 4.8,
-            "reviewCount": 194,
-            "inspectionFee": 99,
+            "rating": 4.9,
+            "reviewCount": 240,
+            "inspectionFee": 299,
             "isFeeWaivedOnRepair": true,
-            "coverageText": "Golghar & All Areas, Gorakhpur",
+            "coverageText": "Golghar, Taramandal, Medical College & All Gorakhpur Sectors",
             "shortBullets": [
-                "All types of AC repair, jet servicing, gas refilling, & installation",
-                "Experienced local mechanics • 30-day warranty",
-                "Inspection at ₹99 (Waived if repaired)"
+                "Split & Window AC Jet Servicing, Gas Charging & PCB Diagnosis",
+                "Certified Gorakhpur Technicians • 30-Day Doorstep Guarantee",
+                "Flat ₹299 Visiting & Diagnosis Fee (Waived 100% on Repair)"
             ],
-            "aboutTitle": "About Service & Pricing",
-            "aboutDescription": "Complete split and window AC repair, power jet cleaning, gas charging, compressor diagnosis and reinstallation across Gorakhpur. Genuine spare parts with 30-day post-service warranty.",
+            "aboutTitle": "Professional Doorstep AC Repair & Jet Servicing in Gorakhpur",
+            "aboutDescription": "Zalvix Group delivers precision doorstep AC repair, deep foam jet cleaning, compressor diagnostics, and high-grade refrigerant gas refilling across Gorakhpur. Whether your split or window AC suffers from low cooling, water leakage, sensor errors, or outdoor fan failure, our verified HVAC engineers diagnose the root cause with digital gauges. Flat ₹299 visiting charge is completely adjusted in your final bill upon repair with genuine parts and a 30-day post-service warranty.",
             "displayOrder": 1,
             "subServices": [
-                { "title": "Split AC Deep Jet Servicing", "dropdownLabel": "Split AC Deep Jet Servicing (₹399)", "startingPrice": 399, "estimatedDuration": "45 Mins", "displayOrder": 1 },
-                { "title": "AC Gas Charging & Refill", "dropdownLabel": "AC Gas Charging & Refill (₹1,499)", "startingPrice": 1499, "estimatedDuration": "60 Mins", "displayOrder": 2 },
-                { "title": "AC Installation & Uninstallation", "dropdownLabel": "AC Installation & Uninstallation (₹699)", "startingPrice": 699, "estimatedDuration": "60-90 Mins", "displayOrder": 3 },
-                { "title": "General AC Inspection & Not Cooling", "dropdownLabel": "General Inspection & Repair (₹99)", "startingPrice": 99, "estimatedDuration": "30 Mins", "displayOrder": 4 }
+                { "title": "Split AC Deep Power Jet Servicing", "dropdownLabel": "Split AC Deep Power Jet Servicing", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 1 },
+                { "title": "Window AC Deep Servicing", "dropdownLabel": "Window AC Deep Servicing", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 2 },
+                { "title": "AC Gas Charging & Leakage Repair", "dropdownLabel": "AC Gas Charging & Leakage Repair", "startingPrice": 299, "estimatedDuration": "60 Mins", "displayOrder": 3 },
+                { "title": "AC Installation & Uninstallation", "dropdownLabel": "AC Installation & Uninstallation", "startingPrice": 299, "estimatedDuration": "60-90 Mins", "displayOrder": 4 },
+                { "title": "Compressor, PCB & Electrical Inspection", "dropdownLabel": "Compressor, PCB & Electrical Inspection", "startingPrice": 299, "estimatedDuration": "30 Mins", "displayOrder": 5 }
             ]
         },
         {
@@ -39,22 +40,23 @@
                 "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=1200&q=80"
             ],
             "rating": 4.9,
-            "reviewCount": 182,
-            "inspectionFee": 99,
+            "reviewCount": 198,
+            "inspectionFee": 299,
             "isFeeWaivedOnRepair": true,
-            "coverageText": "All Gorakhpur Areas",
+            "coverageText": "Civil Lines, Rustampur, Asuran & All Gorakhpur Sectors",
             "shortBullets": [
-                "Double & single door fridge fixing, gas charging, & part replacement",
-                "No hidden charges • 30-day warranty on all compressor & thermostat work"
+                "Single Door, Double Door, Side-by-Side & Inverter Fridge Experts",
+                "OEM Relay, Thermostat, Inverter Board & Compressor Genuine Spares",
+                "Flat ₹299 Visiting Fee (100% Waived Off Upon Service)"
             ],
-            "aboutTitle": "About Refrigerator Service",
-            "aboutDescription": "Expert repair of single door, double door, and inverter refrigerators. Solutions for cooling failure, ice build-up, PCB issues, and thermostat replacement across Gorakhpur.",
+            "aboutTitle": "Expert Refrigerator Repair & Gas Refill Services in Gorakhpur",
+            "aboutDescription": "Experiencing cooling failure, excessive ice formation in freezer, clicking sounds, or water drainage leaks? Zalvix Group provides certified doorstep refrigerator troubleshooting for Samsung, LG, Whirlpool, Haier, Godrej, and Bosch across Gorakhpur. Our technicians carry genuine relays, capacitors, defroster timers, and high-efficiency refrigerants (R134a, R600a). We strictly adhere to upfront diagnostics: your ₹299 visiting charge is entirely deducted from the total repair bill.",
             "displayOrder": 2,
             "subServices": [
-                { "title": "Single Door Fridge Repair", "dropdownLabel": "Single Door Fridge Repair (₹299)", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 1 },
-                { "title": "Double Door / Inverter Fridge Repair", "dropdownLabel": "Double Door / Inverter Repair (₹399)", "startingPrice": 399, "estimatedDuration": "60 Mins", "displayOrder": 2 },
-                { "title": "Fridge Gas Refilling", "dropdownLabel": "Fridge Gas Refill (₹1,299)", "startingPrice": 1299, "estimatedDuration": "60 Mins", "displayOrder": 3 },
-                { "title": "General Diagnosis & Inspection", "dropdownLabel": "General Inspection (₹99)", "startingPrice": 99, "estimatedDuration": "30 Mins", "displayOrder": 4 }
+                { "title": "Single Door Refrigerator Diagnosis & Repair", "dropdownLabel": "Single Door Refrigerator Diagnosis & Repair", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 1 },
+                { "title": "Double Door Frost-Free & Inverter Fridge Repair", "dropdownLabel": "Double Door Frost-Free & Inverter Fridge Repair", "startingPrice": 299, "estimatedDuration": "60 Mins", "displayOrder": 2 },
+                { "title": "Fridge Gas Refill & Compressor Troubleshooting", "dropdownLabel": "Fridge Gas Refill & Compressor Troubleshooting", "startingPrice": 299, "estimatedDuration": "60 Mins", "displayOrder": 3 },
+                { "title": "Thermostat, PCB & Defrost Sensor Replacement", "dropdownLabel": "Thermostat, PCB & Defrost Sensor Replacement", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 4 }
             ]
         },
         {
@@ -66,22 +68,24 @@
             "galleryImages": [
                 "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=1200&q=80"
             ],
-            "rating": 4.7,
-            "reviewCount": 165,
-            "inspectionFee": 99,
+            "rating": 4.8,
+            "reviewCount": 184,
+            "inspectionFee": 299,
             "isFeeWaivedOnRepair": true,
-            "coverageText": "All Gorakhpur Areas",
+            "coverageText": "Gorakhnath, Shahpur, Rapti Nagar & All Gorakhpur Areas",
             "shortBullets": [
-                "Top & front load repair, spin/drain fixing, & motor replacement",
-                "Same-day doorstep service across Gorakhpur"
+                "Top Load, Front Load & Semi-Automatic Drum & Motor Specialists",
+                "Drain Blockage, Spin Cycle, Heavy Vibration & Error Code Resolution",
+                "Flat ₹299 Inspection Fee (Waived 100% on Repair)"
             ],
-            "aboutTitle": "About Washing Machine Repair",
-            "aboutDescription": "Doorstep diagnosis and repair for semi-automatic and fully-automatic machines. Drain blockage, high vibration, drum repair, and motor replacement.",
+            "aboutTitle": "Doorstep Washing Machine Repair & Maintenance in Gorakhpur",
+            "aboutDescription": "Fast doorstep repair for front-load, top-load automatic, and semi-automatic washing machines in Gorakhpur. If your machine is not spinning, making severe vibrating noise, refusing to drain water, or displaying electronic board error codes (dE, OE, UE, LE), Zalvix Group mechanics come equipped with OEM inlet valves, drive belts, suspension rods, and drain pumps. Transparent flat ₹299 visiting fee is completely waived if repair work is commissioned.",
             "displayOrder": 3,
             "subServices": [
-                { "title": "Semi-Automatic Machine Repair", "dropdownLabel": "Semi-Automatic Repair (₹299)", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 1 },
-                { "title": "Fully-Automatic Top Load Service", "dropdownLabel": "Top Load Automatic Repair (₹399)", "startingPrice": 399, "estimatedDuration": "60 Mins", "displayOrder": 2 },
-                { "title": "Front Load Premium Repair", "dropdownLabel": "Front Load Repair (₹499)", "startingPrice": 499, "estimatedDuration": "60 Mins", "displayOrder": 3 }
+                { "title": "Fully Automatic Front Load Repair", "dropdownLabel": "Fully Automatic Front Load Repair", "startingPrice": 299, "estimatedDuration": "60 Mins", "displayOrder": 1 },
+                { "title": "Fully Automatic Top Load Service", "dropdownLabel": "Fully Automatic Top Load Service", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 2 },
+                { "title": "Semi-Automatic Machine Spin & Wash Motor Repair", "dropdownLabel": "Semi-Automatic Machine Spin & Wash Motor Repair", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 3 },
+                { "title": "Water Drainage, Belt & Drum Bearing Replacement", "dropdownLabel": "Water Drainage, Belt & Drum Bearing Replacement", "startingPrice": 299, "estimatedDuration": "60 Mins", "displayOrder": 4 }
             ]
         },
         {
@@ -93,22 +97,24 @@
             "galleryImages": [
                 "https://images.unsplash.com/photo-1585832770485-e68a5dbfad52?auto=format&fit=crop&w=1200&q=80"
             ],
-            "rating": 4.8,
-            "reviewCount": 140,
-            "inspectionFee": 99,
+            "rating": 4.9,
+            "reviewCount": 162,
+            "inspectionFee": 299,
             "isFeeWaivedOnRepair": true,
-            "coverageText": "All Gorakhpur Areas",
+            "coverageText": "Buxipur, Medical College Road, Golghar & Gorakhpur City",
             "shortBullets": [
-                "Complete RO service, filter change, membrane check & installation",
-                "100% genuine sediment, carbon & RO membranes used"
+                "Complete RO Deep Cleaning, TDS Optimization & Membrane Testing",
+                "Certified 100% Food-Grade Filters, Carbon Cartridges & UV Lamps",
+                "Flat ₹299 Inspection Fee (Waived 100% on Filter/Service Change)"
             ],
-            "aboutTitle": "About RO Water Purifier Service",
-            "aboutDescription": "Purifier deep cleaning, TDS adjustment, filter replacement, booster pump repair, and leakage solutions for Kent, Aquaguard, Pureit, and local brands.",
+            "aboutTitle": "Certified RO Water Purifier Servicing & Membrane Replacement in Gorakhpur",
+            "aboutDescription": "Safe, pure drinking water is essential in Gorakhpur where groundwater TDS varies significantly. Zalvix Group provides certified RO water purifier servicing for Kent, Aquaguard, Pureit, Livpure, Havells, and customized RO systems. From high TDS, bad water taste, constant dripping leakage to booster pump failure and SMPS burnt circuits, our specialists calibrate water output according to health norms. ₹299 visiting charge is adjusted in full upon filter replacement or repair.",
             "displayOrder": 4,
             "subServices": [
-                { "title": "Complete RO Servicing & Cleaning", "dropdownLabel": "Full Service & Cleaning (₹299)", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 1 },
-                { "title": "All Filter Replacement Kit", "dropdownLabel": "Filter & Membrane Change (₹1,199)", "startingPrice": 1199, "estimatedDuration": "45 Mins", "displayOrder": 2 },
-                { "title": "RO Installation / Uninstallation", "dropdownLabel": "RO Installation (₹349)", "startingPrice": 349, "estimatedDuration": "45 Mins", "displayOrder": 3 }
+                { "title": "Complete RO Deep Chemical Cleaning & Sanitization", "dropdownLabel": "Complete RO Deep Chemical Cleaning & Sanitization", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 1 },
+                { "title": "Membrane & Filter Cartridge Replacement Kit", "dropdownLabel": "Membrane & Filter Cartridge Replacement Kit", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 2 },
+                { "title": "Booster Pump, SMPS Adapter & Solenoid Valve Repair", "dropdownLabel": "Booster Pump, SMPS Adapter & Solenoid Valve Repair", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 3 },
+                { "title": "RO Installation, Uninstallation & TDS Calibration", "dropdownLabel": "RO Installation, Uninstallation & TDS Calibration", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 4 }
             ]
         },
         {
@@ -120,49 +126,24 @@
             "galleryImages": [
                 "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"
             ],
-            "rating": 4.6,
-            "reviewCount": 118,
-            "inspectionFee": 99,
+            "rating": 4.8,
+            "reviewCount": 139,
+            "inspectionFee": 299,
             "isFeeWaivedOnRepair": true,
-            "coverageText": "All Gorakhpur Areas",
+            "coverageText": "Taramandal, Rustampur, Civil Lines & All Gorakhpur Sectors",
             "shortBullets": [
-                "Electric & gas geyser fixing, heating problem, & uninstallation",
-                "Safe wiring inspection & heavy-duty heating coil replacements"
+                "Instant & Storage Geysers (Electric & Gas) Heating Specialists",
+                "Heavy-Duty Copper Heating Element & Thermostat Safety Check",
+                "Flat ₹299 Visiting Fee (Waived 100% on Element/Coil Repair)"
             ],
-            "aboutTitle": "About Geyser Service",
-            "aboutDescription": "Safe and certified technicians for heating failure, tank leakage, thermostat trip, and fresh installation across all residential areas of Gorakhpur.",
+            "aboutTitle": "Doorstep Geyser Repair & Element Replacement Services in Gorakhpur",
+            "aboutDescription": "Facing water not heating up, frequent MCB tripping, tank leakage, or rusty hot water discharge from your bathroom geyser? Zalvix Group provides doorstep heating technicians for Bajaj, AO Smith, Havells, Crompton, Racold, and Venus geysers in Gorakhpur. We test electrical insulation to ensure shock-proof safety, replace scaled heating coils with corrosion-resistant copper elements, and swap damaged safety valves. Flat ₹299 visiting charge is 100% waived off on repair.",
             "displayOrder": 5,
             "subServices": [
-                { "title": "Geyser Heating Problem Repair", "dropdownLabel": "Not Heating / Repair (₹249)", "startingPrice": 249, "estimatedDuration": "45 Mins", "displayOrder": 1 },
-                { "title": "Heating Element Replacement", "dropdownLabel": "Element Change (₹499)", "startingPrice": 499, "estimatedDuration": "45 Mins", "displayOrder": 2 },
-                { "title": "Geyser Installation Service", "dropdownLabel": "New Geyser Installation (₹399)", "startingPrice": 399, "estimatedDuration": "45 Mins", "displayOrder": 3 }
-            ]
-        },
-        {
-            "id": "cat_tv_06",
-            "name": "Smart TV & LED Repair & Installation",
-            "slug": "smart-tv-repair",
-            "iconUrl": "/icons/tv.svg",
-            "thumbnailImage": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80",
-            "galleryImages": [
-                "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1200&q=80"
-            ],
-            "rating": 4.7,
-            "reviewCount": 132,
-            "inspectionFee": 99,
-            "isFeeWaivedOnRepair": true,
-            "coverageText": "All Gorakhpur Areas",
-            "shortBullets": [
-                "Screen replacement, backlight fixing, audio issues, & wall-mount setup",
-                "Motherboard and power board micro-soldering experts"
-            ],
-            "aboutTitle": "About Smart TV Repair",
-            "aboutDescription": "Professional repair for 32 to 65 inch LED/Smart TVs. Backlight strip replacement, sound issue fixing, and sturdy wall mounting with warranty.",
-            "displayOrder": 6,
-            "subServices": [
-                { "title": "LED TV Wall Mount Installation", "dropdownLabel": "Wall Mount Installation (₹349)", "startingPrice": 349, "estimatedDuration": "30 Mins", "displayOrder": 1 },
-                { "title": "Sound / Display Backlight Repair", "dropdownLabel": "Display / Sound Repair (₹499)", "startingPrice": 499, "estimatedDuration": "60 Mins", "displayOrder": 2 },
-                { "title": "General TV Diagnosis & Inspection", "dropdownLabel": "General Inspection (₹99)", "startingPrice": 99, "estimatedDuration": "30 Mins", "displayOrder": 3 }
+                { "title": "Geyser Heating Problem & Electrical Tripping Repair", "dropdownLabel": "Geyser Heating Problem & Electrical Tripping Repair", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 1 },
+                { "title": "Heavy-Duty Copper Heating Element Replacement", "dropdownLabel": "Heavy-Duty Copper Heating Element Replacement", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 2 },
+                { "title": "Thermostat, Thermal Cutout & Safety Valve Change", "dropdownLabel": "Thermostat, Thermal Cutout & Safety Valve Change", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 3 },
+                { "title": "New Geyser Mounting, Uninstallation & Tank Descaling", "dropdownLabel": "New Geyser Mounting, Uninstallation & Tank Descaling", "startingPrice": 299, "estimatedDuration": "45 Mins", "displayOrder": 4 }
             ]
         }
     ],

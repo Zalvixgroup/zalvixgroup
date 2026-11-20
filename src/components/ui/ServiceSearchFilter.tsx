@@ -105,23 +105,23 @@ export function ServiceSearchFilter({ categories }: ServiceSearchFilterProps) {
 
                 {/* Subservice chips */}
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  {cat.services.slice(0, 3).map((sub) => (
+                  {cat.services.slice(0, 4).map((sub) => (
                     <span
                       key={sub.id}
                       className="inline-block px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-800 text-[11px] font-medium border border-zinc-200"
                     >
-                      {sub.title} • ₹{sub.startingPrice}
+                      {sub.title}
                     </span>
                   ))}
-                  {cat.services.length > 3 && (
+                  {cat.services.length > 4 && (
                     <span className="inline-block px-2 py-1 text-[11px] text-zinc-400 font-mono">
-                      +{cat.services.length - 3} more
+                      +{cat.services.length - 4} more
                     </span>
                   )}
                 </div>
 
                 <div className="text-xs text-zinc-600 font-medium pt-1">
-                  ₹{cat.inspectionFee} Inspection Fee (Waived if repaired) • 30-Day Guarantee
+                  ₹{cat.inspectionFee} Visiting & Diagnosis Fee (100% Waived if repaired) • 30-Day Guarantee
                 </div>
               </div>
 

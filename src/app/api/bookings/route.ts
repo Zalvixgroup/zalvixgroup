@@ -68,7 +68,7 @@ export async function POST(req: Request) {
         selectedSubService,
         gorakhpurArea,
         fullAddress: fullAddress ? String(fullAddress).trim() : null,
-        inspectionFee: 99,
+        inspectionFee: 299,
         feeStatus: "Pay After Service",
         bookingStatus: "Request Confirmed",
       },

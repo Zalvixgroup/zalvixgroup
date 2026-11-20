@@ -63,7 +63,7 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
           }
           <tr>
             <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">Inspection Fee:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">₹99 (Waived if service taken, Pay after service)</td>
+            <td style="padding: 8px; border-bottom: 1px solid #e2e8f0;">₹299 (Waived if service taken, Pay after service)</td>
           </tr>
         </table>
         <div style="margin-top: 20px; padding: 12px; background: #fef3c7; border-left: 4px solid #d97706; border-radius: 4px;">

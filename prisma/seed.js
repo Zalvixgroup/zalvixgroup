@@ -30,6 +30,13 @@ async function main() {
     });
   }
 
+  // Deactivate any categories not in the new seed (such as Smart TV)
+  const activeSlugs = data.categories.map(c => c.slug);
+  await prisma.category.updateMany({
+    where: { slug: { notIn: activeSlugs } },
+    data: { isActive: false }
+  });
+
   // 2. Seed Categories & SubServices
   console.log("Seeding Appliance Categories and SubServices...");
   for (const cat of data.categories) {
