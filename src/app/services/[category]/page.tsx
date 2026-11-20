@@ -31,8 +31,8 @@ export async function generateMetadata({
 
     if (!category) return { title: "Service Not Found" };
 
-    const title = `${category.name} in Gorakhpur | ₹${category.inspectionFee} Visiting Fee | Zalvix Group`;
-    const description = `${category.aboutDescription || "Doorstep appliance repair across Gorakhpur."} Flat ₹${category.inspectionFee} visiting & diagnosis charge (100% waived if repaired), 30-day warranty, 10-minute callback.`;
+    const title = `${category.name} in Gorakhpur | ₹${category.inspectionFee} Inspection Doorstep Service`;
+    const description = `${category.aboutDescription || "Doorstep appliance repair across Gorakhpur."} Flat ₹${category.inspectionFee} fee (waived if repaired), 30-day warranty, 10-minute callback.`;
     const imageUrl = category.thumbnailImage || "https://www.zalvixgroup.in/logo.png";
     const pageUrl = `https://www.zalvixgroup.in/services/${params.category}`;
 
@@ -153,9 +153,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           {/* Pricing Specs Bar */}
           <div className="bg-zinc-900 text-white rounded-2xl p-6 grid grid-cols-3 gap-4 text-center border border-zinc-800">
             <div>
-              <span className="block text-[11px] font-mono text-zinc-400 mb-1">Visiting Charge</span>
+              <span className="block text-[11px] font-mono text-zinc-400 mb-1">Diagnosis</span>
               <span className="text-lg sm:text-xl font-bold font-mono">₹{category.inspectionFee}</span>
-              <span className="block text-[10px] text-zinc-400 mt-0.5">100% Waived on repair</span>
+              <span className="block text-[10px] text-zinc-400 mt-0.5">Waived on repair</span>
             </div>
             <div className="border-x border-zinc-800">
               <span className="block text-[11px] font-mono text-zinc-400 mb-1">Guarantee</span>
@@ -166,27 +166,6 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               <span className="block text-[11px] font-mono text-zinc-400 mb-1">SLA Callback</span>
               <span className="text-lg sm:text-xl font-bold font-mono">10 Mins</span>
               <span className="block text-[10px] text-zinc-400 mt-0.5">Quick confirmation</span>
-            </div>
-          </div>
-
-          {/* Service Guarantee & Process Protocol */}
-          <div className="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-8 space-y-4 shadow-subtle">
-            <h3 className="text-base font-bold text-zinc-950">
-              Standard Service Protocol in Gorakhpur
-            </h3>
-            <div className="space-y-3 text-xs text-zinc-600 leading-relaxed">
-              <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100 space-y-1">
-                <span className="font-semibold text-zinc-950 block">1. Diagnostic Inspection:</span>
-                <p>The visiting technician inspects the appliance on-site using multimeters and gauges. We outline the root issue before touching any component.</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100 space-y-1">
-                <span className="font-semibold text-zinc-950 block">2. Upfront Estimate & Visiting Fee Waiver:</span>
-                <p>You receive a precise parts & repair quotation. If you approve and proceed with repair, your ₹299 visiting charge is 100% waived off from the final bill.</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100 space-y-1">
-                <span className="font-semibold text-zinc-950 block">3. 30-Day Doorstep Guarantee:</span>
-                <p>All repaired appliances and replaced spare parts carry our official 30-day post-service warranty. Re-inspection is free if the same defect recurs.</p>
-              </div>
             </div>
           </div>
 
