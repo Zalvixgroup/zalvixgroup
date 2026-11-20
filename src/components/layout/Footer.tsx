@@ -29,7 +29,7 @@ export function Footer({ areas = [], categories = [] }: FooterProps) {
               </span>
             </div>
             <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
-              Precision doorstep home appliance service in Gorakhpur. Verified technicians, flat ₹99 inspection (waived on repair), and 30-day guarantee.
+              Precision doorstep home appliance service in Gorakhpur. Verified technicians, genuine spare parts, and 30-day guarantee.
             </p>
             <div className="text-[11px] font-mono text-zinc-500 space-y-1">
               <div>SLA: 10-Minute Slot Confirmation</div>

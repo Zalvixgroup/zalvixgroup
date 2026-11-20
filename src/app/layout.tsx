@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     template: "%s | Zalvix Group",
   },
   description:
-    "Fast, reliable doorstep repair for AC, Refrigerator, Washing Machine, RO, Geyser, and Smart TV in Gorakhpur. Flat ₹99 diagnosis (waived on repair), 30-day warranty, pay after service.",
+    "Fast, reliable doorstep repair for AC, Refrigerator, Washing Machine, RO Water Purifier, and Geyser in Gorakhpur. Transparent diagnosis, 30-day warranty, pay after service.",
   metadataBase: new URL("https://www.zalvixgroup.in"),
   openGraph: {
     title: "Zalvix Group | Doorstep Appliance Repair in Gorakhpur",
-    description: "Flat ₹99 inspection (waived on repair), 30-day warranty, 10-minute callback, and verified doorstep mechanics across Gorakhpur.",
+    description: "Verified doorstep mechanics across Gorakhpur. 30-day warranty, 10-minute callback, and pay after service.",
     url: "https://www.zalvixgroup.in",
     siteName: "Zalvix Group",
     images: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Zalvix Group | Doorstep Appliance Repair in Gorakhpur",
-    description: "Flat ₹99 inspection (waived on repair), 30-day warranty, 10-minute callback across Gorakhpur.",
+    description: "Verified doorstep mechanics across Gorakhpur. 30-day warranty, 10-minute callback, and pay after service.",
     images: ["https://www.zalvixgroup.in/logo.png"],
   },
   icons: {
@@ -82,9 +82,9 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "Zalvix Group",
-    "image": "http://zalvixgroup.in/logo.jpeg",
+    "image": "https://www.zalvixgroup.in/logo.png",
     "telephone": "+917307310320",
-    "priceRange": "₹99 - ₹2500",
+    "priceRange": "₹299",
     "currenciesAccepted": "INR",
     "paymentAccepted": "Cash, UPI",
     "address": {

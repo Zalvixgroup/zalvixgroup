@@ -5,10 +5,10 @@ import { ServiceSearchFilter } from "@/components/ui/ServiceSearchFilter";
 export const metadata: Metadata = {
   title: "All Home Appliance Repair Services in Gorakhpur",
   description:
-    "Explore complete catalog of AC, Refrigerator, Washing Machine, RO, Geyser & Smart TV repairs by Zalvix Group in Gorakhpur. ₹99 inspection, 30-day warranty.",
+    "Explore complete catalog of AC, Refrigerator, Washing Machine, RO Water Purifier & Geyser repairs by Zalvix Group in Gorakhpur. 30-day warranty, pay after service.",
   openGraph: {
     title: "All Appliance Repair Services in Gorakhpur | Zalvix Group",
-    description: "Doorstep repairs for AC, Fridge, Washing Machine, RO, Geyser & LED TV. Verified local mechanics, flat ₹99 diagnosis (waived on repair).",
+    description: "Doorstep repairs for AC, Fridge, Washing Machine, RO & Geyser. Verified local mechanics, 30-day warranty.",
     url: "https://www.zalvixgroup.in/services",
     siteName: "Zalvix Group",
     images: [
@@ -53,7 +53,7 @@ export default async function ServicesListingPage() {
           Appliance Repair Catalog
         </h1>
         <p className="text-xs sm:text-sm text-zinc-600">
-          Doorstep technicians across all Gorakhpur sectors. Flat ₹99 diagnosis fee, waived if you proceed with repair.
+          Doorstep technicians across all Gorakhpur sectors. 30-day warranty, pay after service.
         </p>
       </div>
 
