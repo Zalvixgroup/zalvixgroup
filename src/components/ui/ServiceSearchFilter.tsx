@@ -105,23 +105,23 @@ export function ServiceSearchFilter({ categories }: ServiceSearchFilterProps) {
 
                 {/* Subservice chips */}
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  {cat.services.slice(0, 4).map((sub) => (
+                  {cat.services.slice(0, 3).map((sub) => (
                     <span
                       key={sub.id}
                       className="inline-block px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-800 text-[11px] font-medium border border-zinc-200"
                     >
-                      {sub.title}
+                      {sub.title} • ₹{sub.startingPrice}
                     </span>
                   ))}
-                  {cat.services.length > 4 && (
+                  {cat.services.length > 3 && (
                     <span className="inline-block px-2 py-1 text-[11px] text-zinc-400 font-mono">
-                      +{cat.services.length - 4} more
+                      +{cat.services.length - 3} more
                     </span>
                   )}
                 </div>
 
                 <div className="text-xs text-zinc-600 font-medium pt-1">
-                  ₹{cat.inspectionFee} Visiting & Diagnosis Fee (100% Waived if repaired) • 30-Day Guarantee
+                  ₹{cat.inspectionFee} Inspection Fee (Waived if repaired) • 30-Day Guarantee
                 </div>
               </div>
 
@@ -135,7 +135,7 @@ export function ServiceSearchFilter({ categories }: ServiceSearchFilterProps) {
                   <span>Call Now</span>
                 </a>
                 <Link
-                  href={`/services/${cat.slug}#booking-lead-form`}
+                  href={`/services/${cat.slug}`}
                   className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition active:scale-95 shadow-sm"
                 >
                   <span>Book Visit</span>

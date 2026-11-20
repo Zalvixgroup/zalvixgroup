@@ -55,7 +55,7 @@ export default async function HomePage() {
           </h1>
 
           <p className="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto leading-relaxed">
-            Verified local mechanics for AC, Refrigeration, Washers & RO. Flat ₹299 diagnosis fee — 100% waived off on repair. Zero advance payment.
+            Verified local mechanics for AC, Refrigeration, Washers & RO. Flat ₹99 diagnosis fee — 100% waived off on repair. Zero advance payment.
           </p>
 
           {/* Minimalist Search Bar */}
@@ -80,7 +80,7 @@ export default async function HomePage() {
           <div className="pt-8 grid grid-cols-3 max-w-2xl mx-auto divide-x divide-zinc-200 text-center">
             <div className="px-2 sm:px-4">
               <span className="block font-mono text-xl sm:text-2xl font-bold text-zinc-950">
-                ₹299
+                ₹99
               </span>
               <span className="text-[11px] sm:text-xs text-zinc-500 font-medium">
                 Flat Diagnosis (Waived)
@@ -172,11 +172,11 @@ export default async function HomePage() {
                   ₹{cat.inspectionFee} Diagnosis
                 </span>
                 <Link
-                  href={`/services/${cat.slug}#booking-lead-form`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition active:scale-95 shadow-sm"
+                  href={`/services/${cat.slug}`}
+                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition"
                 >
-                  <span>Book Visit</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+                  <span>Book</span>
+                  <ArrowUpRight className="w-3 h-3 text-zinc-400" />
                 </Link>
               </div>
             </div>

@@ -123,9 +123,9 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
               <span className="font-semibold text-zinc-900">{booking.gorakhpurArea}</span>
             </div>
             <div className="sm:col-span-2 pt-2 border-t border-zinc-100 flex items-center justify-between">
-              <span className="text-zinc-500">Visiting Charge:</span>
+              <span className="text-zinc-500">Inspection Fee:</span>
               <span className="font-mono font-bold text-zinc-950">
-                ₹{booking.inspectionFee} (100% Waived on repair • Pay after service)
+                ₹{booking.inspectionFee} (Waived on repair • Pay after service)
               </span>
             </div>
           </div>

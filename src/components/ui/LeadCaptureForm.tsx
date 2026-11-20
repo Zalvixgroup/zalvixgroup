@@ -107,7 +107,7 @@ export function LeadCaptureForm({
           Book {categoryName}
         </h3>
         <p className="text-xs text-zinc-500 mt-1">
-          ₹299 visiting & diagnosis fee • 100% Waived if service taken
+          ₹99 flat inspection fee • 100% Waived if service taken
         </p>
       </div>
 
