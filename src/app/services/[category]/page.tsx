@@ -209,7 +209,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           <ReviewSection
             categoryId={category.id}
             categoryName={category.name}
-            initialReviews={category.reviews || []}
+            initialReviews={(category.reviews || []).map((rev: any) => ({
+              ...rev,
+              createdAt: rev.createdAt instanceof Date ? rev.createdAt.toISOString() : String(rev.createdAt),
+            }))}
           />
         </div>
 
