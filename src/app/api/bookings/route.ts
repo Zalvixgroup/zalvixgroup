@@ -1,9 +1,18 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendBrevoLeadAlert } from "@/lib/brevo";
+import { checkRateLimit, getClientIp } from "@/lib/security";
 
 export async function POST(req: Request) {
   try {
+    const clientIp = getClientIp(req);
+    if (!checkRateLimit(`bookings:${clientIp}`, 10, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        { success: false, error: "Too many booking requests. Please call +91 73073 10320 or try again shortly." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const {
       customerName,
@@ -12,7 +21,16 @@ export async function POST(req: Request) {
       selectedSubService,
       gorakhpurArea,
       fullAddress,
+      website,
     } = body;
+
+    // Honeypot check for automated spam bots
+    if (website && String(website).trim().length > 0) {
+      return NextResponse.json(
+        { success: true, bookingId: "GKP-0000", redirectUrl: "/thank-you" },
+        { status: 201 }
+      );
+    }
 
     // Strict validation
     if (
@@ -41,6 +59,18 @@ export async function POST(req: Request) {
       );
     }
 
+    const category = await prisma.category.findUnique({
+      where: { id: String(categoryId), isActive: true },
+      select: { id: true, inspectionFee: true },
+    });
+
+    if (!category) {
+      return NextResponse.json(
+        { success: false, error: "Selected service category was not found." },
+        { status: 400 }
+      );
+    }
+
     // Generate unique human-readable booking ID: GKP-XXXX
     let bookingId = `GKP-${Math.floor(1000 + Math.random() * 9000)}`;
     let isUnique = false;
@@ -62,19 +92,19 @@ export async function POST(req: Request) {
     const booking = await prisma.booking.create({
       data: {
         bookingId,
-        customerName: customerName.trim(),
+        customerName: customerName.trim().slice(0, 100),
         phoneNumber: cleanPhone,
-        categoryId,
-        selectedSubService,
-        gorakhpurArea,
-        fullAddress: fullAddress ? String(fullAddress).trim() : null,
-        inspectionFee: 299,
+        categoryId: category.id,
+        selectedSubService: String(selectedSubService).trim().slice(0, 150),
+        gorakhpurArea: String(gorakhpurArea).trim().slice(0, 100),
+        fullAddress: fullAddress ? String(fullAddress).trim().slice(0, 250) : null,
+        inspectionFee: category.inspectionFee || 299,
         feeStatus: "Pay After Service",
         bookingStatus: "Request Confirmed",
       },
     });
 
-    // Non-blocking Brevo Lead Alert
+    // Non-blocking Brevo Lead Alert + record alert status
     sendBrevoLeadAlert({
       bookingId: booking.bookingId,
       customerName: booking.customerName,
@@ -83,7 +113,16 @@ export async function POST(req: Request) {
       gorakhpurArea: booking.gorakhpurArea,
       fullAddress: booking.fullAddress,
       inspectionFee: booking.inspectionFee,
-    }).catch((err) => console.error("Brevo notification async failure:", err));
+    })
+      .then((sent) => {
+        if (sent) {
+          return prisma.booking.update({
+            where: { id: booking.id },
+            data: { alertSentViaBrevo: true },
+          });
+        }
+      })
+      .catch((err) => console.error("Brevo notification async failure:", err));
 
     return NextResponse.json(
       {

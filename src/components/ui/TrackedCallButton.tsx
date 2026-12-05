@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { trackGtagEvent } from "@/lib/analytics";
 
 interface TrackedCallButtonProps {
   href?: string;
@@ -18,6 +19,8 @@ export function TrackedCallButton({
   onClick,
 }: TrackedCallButtonProps) {
   const handleClick = () => {
+    trackGtagEvent("phone_call_click", { source });
+
     try {
       const pageUrl = typeof window !== "undefined" ? window.location.pathname : "/";
       const payload = JSON.stringify({ pageUrl, source });

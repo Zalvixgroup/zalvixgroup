@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, Check } from "lucide-react";
+import { trackGtagEvent } from "@/lib/analytics";
 
 interface SubServiceOption {
   id: string;
@@ -41,6 +42,7 @@ export function LeadCaptureForm({
     areas.length > 0 ? areas[0].name : "Golghar"
   );
   const [fullAddress, setFullAddress] = useState("");
+  const [website, setWebsite] = useState("");
 
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -78,6 +80,7 @@ export function LeadCaptureForm({
           selectedSubService,
           gorakhpurArea,
           fullAddress: fullAddress.trim() || null,
+          website,
         }),
       });
 
@@ -86,6 +89,13 @@ export function LeadCaptureForm({
       if (!res.ok || !data.success) {
         throw new Error(data.error || "Failed to submit booking.");
       }
+
+      trackGtagEvent("generate_lead", {
+        service_category: categoryName,
+        sub_service: selectedSubService,
+        area: gorakhpurArea,
+        booking_id: data.bookingId || "",
+      });
 
       router.push(data.redirectUrl || `/thank-you?booking_id=${data.bookingId}`);
     } catch (err: any) {
@@ -107,7 +117,7 @@ export function LeadCaptureForm({
           Book {categoryName}
         </h3>
         <p className="text-xs text-zinc-500 mt-1">
-          ₹299 visiting & diagnosis fee • 100% Waived if service taken
+          ₹299 Visiting Charge • 100% Waived if service taken
         </p>
       </div>
 
@@ -118,6 +128,17 @@ export function LeadCaptureForm({
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Honeypot field for spam protection */}
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         {/* Sub-Service Dropdown */}
         <div>
           <label className="block text-xs font-semibold text-zinc-700 mb-1.5">

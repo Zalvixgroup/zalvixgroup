@@ -2,6 +2,7 @@
 
 import { MessageCircle, Phone, CalendarCheck } from "lucide-react";
 import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
+import { TrackedWhatsAppLink } from "@/components/ui/TrackedWhatsAppLink";
 
 interface StickyMobileBarProps {
   onBookClick?: () => void;
@@ -26,15 +27,14 @@ export function StickyMobileBar({ onBookClick, bookingUrl = "/services" }: Stick
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-zinc-200 px-3 py-2 shadow-2xl">
       <div className="grid grid-cols-3 gap-2">
         {/* WhatsApp */}
-        <a
+        <TrackedWhatsAppLink
           href="https://wa.me/917307310320?text=Hello%20Zalvix%20Group,%20I%20need%20doorstep%20appliance%20service."
-          target="_blank"
-          rel="noopener noreferrer"
+          source="Sticky Mobile Bar"
           className="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-zinc-100 text-zinc-900 font-semibold text-xs hover:bg-zinc-200 transition active:scale-95 border border-zinc-200"
         >
           <MessageCircle className="w-4 h-4 mb-0.5 text-zinc-800" />
           <span>WhatsApp</span>
-        </a>
+        </TrackedWhatsAppLink>
 
         {/* Call Now */}
         <TrackedCallButton

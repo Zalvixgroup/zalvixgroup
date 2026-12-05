@@ -82,6 +82,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             orderBy: { displayOrder: "asc" },
           },
           reviews: {
+            where: { isApproved: true },
             orderBy: { createdAt: "desc" },
             take: 10,
           },

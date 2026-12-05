@@ -1,3 +1,5 @@
+import { escapeHtml } from "@/lib/security";
+
 export interface BookingAlertPayload {
   bookingId: string;
   customerName: string;
@@ -8,15 +10,15 @@ export interface BookingAlertPayload {
   inspectionFee?: number;
 }
 
-export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
+export async function sendBrevoLeadAlert(booking: BookingAlertPayload): Promise<boolean> {
   const apiKey = process.env.BREVO_API_KEY;
-  const adminEmailEnv = process.env.ADMIN_NOTIFICATION_EMAIL || "zalvixgroup@gmail.com,noreply@zalvixgroup.in";
+  const adminEmailEnv = process.env.ADMIN_NOTIFICATION_EMAIL || "zalvixgroup@gmail.com,contect@zalvixgroup.in";
   const senderEmail = process.env.SENDER_EMAIL || "noreply@zalvixgroup.in";
   const senderName = process.env.SENDER_NAME || "Zalvix Group";
 
   if (!apiKey) {
     console.warn("Brevo API key not configured. Skipping email dispatch.");
-    return;
+    return false;
   }
 
   // Parse comma-separated recipients
@@ -31,9 +33,19 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
   }
 
   const cleanPhone = booking.phoneNumber.replace(/[^0-9]/g, "");
+  const safeBookingId = escapeHtml(booking.bookingId);
+  const safeCustomerName = escapeHtml(booking.customerName);
+  const safePhone = escapeHtml(cleanPhone);
+  const safeSubService = escapeHtml(booking.selectedSubService);
+  const safeArea = escapeHtml(booking.gorakhpurArea);
+  const safeAddress = booking.fullAddress ? escapeHtml(booking.fullAddress) : "";
+  const feeAmount = booking.inspectionFee || 299;
+
   const whatsappUrl = `https://wa.me/91${cleanPhone}?text=Hello%20${encodeURIComponent(
     booking.customerName
-  )},%20we%20received%20your%20booking%20#${booking.bookingId}%20for%20${encodeURIComponent(
+  )},%20we%20received%20your%20booking%20#${encodeURIComponent(
+    booking.bookingId
+  )}%20for%20${encodeURIComponent(
     booking.selectedSubService
   )}%20at%20Zalvix%20Group.%20Our%20technician%20will%20visit%20your%20address%20shortly.`;
 
@@ -41,6 +53,10 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
     sender: {
       name: senderName,
       email: senderEmail,
+    },
+    replyTo: {
+      name: "Zalvix Group Support",
+      email: "support@zalvixgroup.in",
     },
     to: recipients,
     subject: `🚨 NEW BOOKING #${booking.bookingId}: ${booking.selectedSubService} - ${booking.gorakhpurArea}`,
@@ -54,40 +70,40 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
         <div style="background: #f4f4f5; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <span style="font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: 1px; display: block;">Booking ID</span>
-            <strong style="font-size: 18px; color: #09090b; font-family: monospace;">#${booking.bookingId}</strong>
+            <strong style="font-size: 18px; color: #09090b; font-family: monospace;">#${safeBookingId}</strong>
           </div>
           <div style="text-align: right;">
-            <span style="font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: 1px; display: block;">Visiting Fee</span>
-            <strong style="font-size: 14px; color: #09090b;">₹${booking.inspectionFee || 299} (Waived on repair)</strong>
+            <span style="font-size: 11px; color: #71717a; text-transform: uppercase; letter-spacing: 1px; display: block;">Visiting Charge</span>
+            <strong style="font-size: 14px; color: #09090b;">₹${feeAmount} (Waived on repair)</strong>
           </div>
         </div>
 
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
           <tr>
             <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; width: 140px; font-weight: 500;">Customer Name:</td>
-            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 700;">${booking.customerName}</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 700;">${safeCustomerName}</td>
           </tr>
           <tr>
             <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Mobile Number:</td>
             <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">
-              <a href="tel:${booking.phoneNumber}" style="color: #09090b; text-decoration: underline; font-weight: 700;">
-                ${booking.phoneNumber}
+              <a href="tel:${safePhone}" style="color: #09090b; text-decoration: underline; font-weight: 700;">
+                ${safePhone}
               </a>
             </td>
           </tr>
           <tr>
             <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Appliance Service:</td>
-            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 600;">${booking.selectedSubService}</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 600;">${safeSubService}</td>
           </tr>
           <tr>
             <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Gorakhpur Area:</td>
-            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 600;">${booking.gorakhpurArea}</td>
+            <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 600;">${safeArea}</td>
           </tr>
           ${
-            booking.fullAddress
+            safeAddress
               ? `<tr>
                   <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Full Address:</td>
-                  <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">${booking.fullAddress}</td>
+                  <td style="padding: 10px 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">${safeAddress}</td>
                 </tr>`
               : ""
           }
@@ -99,7 +115,7 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
 
         <!-- Direct Action Buttons for Coordinator -->
         <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-          <a href="tel:${booking.phoneNumber}" style="flex: 1; text-align: center; background: #09090b; color: #ffffff; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-block;">
+          <a href="tel:${safePhone}" style="flex: 1; text-align: center; background: #09090b; color: #ffffff; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-block;">
             📞 Call Customer Now
           </a>
           <a href="${whatsappUrl}" style="flex: 1; text-align: center; background: #22c55e; color: #ffffff; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-block;">
@@ -127,11 +143,14 @@ export async function sendBrevoLeadAlert(booking: BookingAlertPayload) {
     if (!res.ok) {
       const err = await res.text();
       console.error("Brevo API notification returned error status:", res.status, err);
-    } else {
-      console.log(`✅ Lead alert sent via Brevo for booking #${booking.bookingId} to:`, recipients.map(r => r.email).join(", "));
+      return false;
     }
+
+    console.log(`✅ Lead alert sent via Brevo for booking #${booking.bookingId} to:`, recipients.map(r => r.email).join(", "));
+    return true;
   } catch (error) {
     console.error("Failed to send Brevo lead email alert:", error);
+    return false;
   }
 }
 
@@ -141,13 +160,13 @@ export interface CallAlertPayload {
   timestamp: string;
 }
 
-export async function sendBrevoCallAlert(call: CallAlertPayload) {
+export async function sendBrevoCallAlert(call: CallAlertPayload): Promise<boolean> {
   const apiKey = process.env.BREVO_API_KEY;
-  const adminEmailEnv = process.env.ADMIN_NOTIFICATION_EMAIL || "zalvixgroup@gmail.com,noreply@zalvixgroup.in";
+  const adminEmailEnv = process.env.ADMIN_NOTIFICATION_EMAIL || "zalvixgroup@gmail.com,contect@zalvixgroup.in";
   const senderEmail = process.env.SENDER_EMAIL || "noreply@zalvixgroup.in";
   const senderName = process.env.SENDER_NAME || "Zalvix Group";
 
-  if (!apiKey) return;
+  if (!apiKey) return false;
 
   const recipients = adminEmailEnv
     .split(",")
@@ -159,10 +178,18 @@ export async function sendBrevoCallAlert(call: CallAlertPayload) {
     recipients.push({ email: "zalvixgroup@gmail.com" });
   }
 
+  const safeSource = escapeHtml(call.source);
+  const safePageUrl = escapeHtml(call.pageUrl);
+  const safeTimestamp = escapeHtml(call.timestamp);
+
   const emailPayload = {
     sender: {
       name: senderName,
       email: senderEmail,
+    },
+    replyTo: {
+      name: "Zalvix Group Support",
+      email: "support@zalvixgroup.in",
     },
     to: recipients,
     subject: `📞 CALL CLICK ALERT: Visitor clicked Call Button on [${call.source}]`,
@@ -180,15 +207,15 @@ export async function sendBrevoCallAlert(call: CallAlertPayload) {
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;">
           <tr>
             <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; width: 140px; font-weight: 500;">Button Location:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 700;">${call.source}</td>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-weight: 700;">${safeSource}</td>
           </tr>
           <tr>
             <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Page Visited:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-family: monospace;">${call.pageUrl}</td>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b; font-family: monospace;">${safePageUrl}</td>
           </tr>
           <tr>
             <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #71717a; font-weight: 500;">Click Time:</td>
-            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">${call.timestamp}</td>
+            <td style="padding: 8px; border-bottom: 1px solid #f4f4f5; color: #09090b;">${safeTimestamp}</td>
           </tr>
         </table>
 
@@ -200,7 +227,7 @@ export async function sendBrevoCallAlert(call: CallAlertPayload) {
   };
 
   try {
-    await fetch("https://api.brevo.com/v3/smtp/email", {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -208,8 +235,10 @@ export async function sendBrevoCallAlert(call: CallAlertPayload) {
       },
       body: JSON.stringify(emailPayload),
     });
+    return res.ok;
   } catch (error) {
     console.error("Failed to send Brevo call click alert:", error);
+    return false;
   }
 }
 

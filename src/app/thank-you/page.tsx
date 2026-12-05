@@ -8,6 +8,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { TrackedCallButton } from "@/components/ui/TrackedCallButton";
+import { TrackedWhatsAppLink } from "@/components/ui/TrackedWhatsAppLink";
 
 export const metadata: Metadata = {
   title: "Booking Confirmed | Zalvix Group",
@@ -56,8 +57,8 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
             Thank You, {booking ? booking.customerName : "Customer"}!
           </h1>
           <p className="text-xs sm:text-sm text-zinc-600 max-w-sm mx-auto">
-            Our Gorakhpur coordinator will call your mobile within{" "}
-            <span className="font-semibold text-zinc-950">10 minutes</span> to confirm your doorstep appointment.
+            Our Gorakhpur coordinator will call your mobile{" "}
+            <span className="font-semibold text-zinc-950">promptly</span> to confirm your doorstep appointment.
           </p>
         </div>
       </div>
@@ -81,7 +82,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
               2
             </div>
             <p className="text-xs font-bold text-zinc-950">Assigning</p>
-            <span className="text-[10px] text-zinc-500 font-mono">&lt; 10 Mins</span>
+            <span className="text-[10px] text-zinc-500 font-mono">Quick Callback</span>
           </div>
 
           <div className="space-y-1.5">
@@ -124,7 +125,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
               <span className="font-semibold text-zinc-900">{booking.gorakhpurArea}</span>
             </div>
             <div className="sm:col-span-2 pt-2 border-t border-zinc-100 flex items-center justify-between">
-              <span className="text-zinc-500">Inspection Fee:</span>
+              <span className="text-zinc-500">Visiting Charge:</span>
               <span className="font-mono font-bold text-zinc-950">
                 ₹{booking.inspectionFee} (Waived on repair • Pay after service)
               </span>
@@ -135,15 +136,14 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
 
       {/* Contact Buttons */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <a
+        <TrackedWhatsAppLink
           href={`https://wa.me/917307310320?text=Hi%20Zalvix%20Group,%20my%20Booking%20ID%20is%20${booking?.bookingId || "NEW"}.%20Please%20confirm%20my%20time%20slot.`}
-          target="_blank"
-          rel="noopener noreferrer"
+          source="Thank You Receipt Page"
           className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 transition"
         >
           <MessageCircle className="w-4 h-4 text-zinc-300" />
           <span>WhatsApp Coordinator</span>
-        </a>
+        </TrackedWhatsAppLink>
         <TrackedCallButton
           href="tel:+917307310320"
           source="Thank You Receipt Page"

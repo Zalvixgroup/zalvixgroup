@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.zalvixgroup.in"),
   openGraph: {
     title: "Zalvix Group | Doorstep Appliance Repair in Gorakhpur",
-    description: "Verified doorstep mechanics across Gorakhpur. 30-day warranty, 10-minute callback, and pay after service.",
+    description: "Verified doorstep mechanics across Gorakhpur. 30-day warranty, quick callback, and pay after service.",
     url: "https://www.zalvixgroup.in",
     siteName: "Zalvix Group",
     images: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Zalvix Group | Doorstep Appliance Repair in Gorakhpur",
-    description: "Verified doorstep mechanics across Gorakhpur. 30-day warranty, 10-minute callback, and pay after service.",
+    description: "Verified doorstep mechanics across Gorakhpur. 30-day warranty, quick callback, and pay after service.",
     images: ["https://www.zalvixgroup.in/logo.png"],
   },
   icons: {
@@ -82,8 +82,10 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "Zalvix Group",
+    "url": "https://www.zalvixgroup.in",
     "image": "https://www.zalvixgroup.in/logo.png",
     "telephone": "+917307310320",
+    "email": "contect@zalvixgroup.in",
     "priceRange": "₹299",
     "currenciesAccepted": "INR",
     "paymentAccepted": "Cash, UPI",

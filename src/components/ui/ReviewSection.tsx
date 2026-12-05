@@ -26,6 +26,7 @@ export function ReviewSection({
   const [gorakhpurArea, setGorakhpurArea] = useState("Golghar");
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
+  const [website, setWebsite] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -57,6 +58,7 @@ export function ReviewSection({
           rating,
           comment: comment.trim(),
           categoryId: categoryId || null,
+          website,
         }),
       });
 
@@ -65,18 +67,7 @@ export function ReviewSection({
         throw new Error(data.error || "Failed to submit review.");
       }
 
-      setSuccessMessage("Thank you! Your review has been submitted.");
-      setReviews([
-        {
-          id: data.reviewId || String(Date.now()),
-          customerName: customerName.trim(),
-          rating,
-          comment: comment.trim(),
-          gorakhpurArea: gorakhpurArea.trim(),
-          createdAt: new Date().toISOString(),
-        },
-        ...reviews,
-      ]);
+      setSuccessMessage("Thank you! Your review has been submitted for verification.");
 
       setCustomerName("");
       setComment("");
@@ -107,6 +98,16 @@ export function ReviewSection({
 
       {/* Review Submission Form */}
       <form onSubmit={handleSubmit} className="bg-zinc-50 p-5 rounded-xl border border-zinc-200 space-y-4">
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <h4 className="text-sm font-bold text-zinc-950">
           Share Your Service Experience
         </h4>

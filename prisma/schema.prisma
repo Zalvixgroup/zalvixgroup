@@ -16,7 +16,7 @@ model Category {
   galleryImages         String[]
   rating                Float         @default(4.8)
   reviewCount           Int           @default(150)
-  inspectionFee         Int           @default(99)
+  inspectionFee         Int           @default(299)
   isFeeWaivedOnRepair   Boolean       @default(true)
   coverageText          String        @default("Golghar & All Areas, Gorakhpur")
   shortBullets          String[]
@@ -72,7 +72,7 @@ model Booking {
   selectedSubService String
   gorakhpurArea      String
   fullAddress        String?
-  inspectionFee      Int       @default(99)
+  inspectionFee      Int       @default(299)
   feeStatus          String    @default("Pay After Service")
   bookingStatus      String    @default("Request Confirmed")
   technicianAssigned String?
@@ -86,16 +86,18 @@ model Booking {
 }
 
 model Review {
-  id           String    @id @default(cuid())
-  customerName String
-  rating       Int       @default(5)
-  comment      String
-  gorakhpurArea String   @default("Gorakhpur")
-  categoryId   String?
-  category     Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  createdAt    DateTime  @default(now())
+  id            String    @id @default(cuid())
+  customerName  String
+  rating        Int       @default(5)
+  comment       String
+  gorakhpurArea String    @default("Gorakhpur")
+  isApproved    Boolean   @default(false)
+  categoryId    String?
+  category      Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt     DateTime  @default(now())
 
   @@index([categoryId])
+  @@index([isApproved])
   @@index([createdAt])
 }
 

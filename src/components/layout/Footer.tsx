@@ -88,10 +88,19 @@ export function Footer({ areas = [], categories = [] }: FooterProps) {
               <div>
                 <span className="text-zinc-500 block mb-1">Official Email</span>
                 <a
-                  href="mailto:noreply@zalvixgroup.in"
+                  href="mailto:contect@zalvixgroup.in"
                   className="text-zinc-300 hover:text-white transition"
                 >
-                  noreply@zalvixgroup.in
+                  contect@zalvixgroup.in
+                </a>
+              </div>
+              <div>
+                <span className="text-zinc-500 block mb-1">Customer Support &amp; Warranty</span>
+                <a
+                  href="mailto:support@zalvixgroup.in"
+                  className="text-zinc-300 hover:text-white transition"
+                >
+                  support@zalvixgroup.in
                 </a>
               </div>
               <div className="text-[11px] text-zinc-500 pt-1">
@@ -130,6 +139,15 @@ export function Footer({ areas = [], categories = [] }: FooterProps) {
         {/* Bottom Rights */}
         <div className="pt-8 text-xs text-zinc-600 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span>© {new Date().getFullYear()} Zalvix Group. Pure & Transparent Service.</span>
+          <div className="flex items-center gap-4 text-[11px] text-zinc-500">
+            <Link href="/privacy-policy" className="hover:text-zinc-300 transition">
+              Privacy Policy
+            </Link>
+            <span>•</span>
+            <Link href="/terms" className="hover:text-zinc-300 transition">
+              Terms &amp; Conditions
+            </Link>
+          </div>
           <span className="font-mono text-[11px] text-zinc-500">
             ZERO ADVANCE • PAY POST-SERVICE
           </span>

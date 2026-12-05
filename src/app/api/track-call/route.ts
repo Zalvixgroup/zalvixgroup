@@ -1,13 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sendBrevoCallAlert } from "@/lib/brevo";
+import { checkRateLimit, getClientIp } from "@/lib/security";
 
 export async function POST(req: Request) {
   try {
+    const clientIp = getClientIp(req);
+    if (!checkRateLimit(`track-call:${clientIp}`, 20, 10 * 60 * 1000)) {
+      return NextResponse.json({ success: true, rateLimited: true });
+    }
+
     const body = await req.json().catch(() => ({}));
-    const pageUrl = body.pageUrl || "/";
-    const source = body.source || "Direct Call Button";
-    const userIp = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || null;
+    const pageUrl = String(body.pageUrl || "/").slice(0, 200);
+    const source = String(body.source || "Direct Call Button").slice(0, 100);
+    const userIp = clientIp !== "unknown" ? clientIp : null;
 
     // 1. Record call in database
     let logRecord = null;
@@ -16,7 +22,7 @@ export async function POST(req: Request) {
         data: {
           pageUrl,
           source,
-          userIp: typeof userIp === "string" ? userIp.split(",")[0].trim() : null,
+          userIp,
         },
       });
     } catch (dbErr) {
