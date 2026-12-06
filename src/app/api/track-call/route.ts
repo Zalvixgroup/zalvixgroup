@@ -29,7 +29,7 @@ export async function POST(req: Request) {
       console.warn("Could not save call log to DB:", dbErr);
     }
 
-    // 2. Dispatch instant Brevo alert to zalvixgroup@gmail.com
+    // 2. Await Brevo alert before returning response so serverless runtimes complete delivery
     const timestamp = new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",
       day: "2-digit",
@@ -40,14 +40,33 @@ export async function POST(req: Request) {
       hour12: true,
     });
 
-    // Fire Brevo alert asynchronously
-    sendBrevoCallAlert({
-      pageUrl,
-      source,
-      timestamp,
-    }).catch((e) => console.error("Error in sendBrevoCallAlert:", e));
+    let alertSent = false;
+    try {
+      const alertResult = await sendBrevoCallAlert({
+        pageUrl,
+        source,
+        timestamp,
+      });
+      alertSent = alertResult.ok;
 
-    return NextResponse.json({ success: true, logId: logRecord?.id });
+      if (logRecord?.id) {
+        await prisma.callLog
+          .update({
+            where: { id: logRecord.id },
+            data: {
+              alertSentViaBrevo: alertResult.ok,
+              alertLastError: alertResult.ok
+                ? null
+                : (alertResult.error || "Unknown Brevo dispatch error").slice(0, 500),
+            },
+          })
+          .catch((auditErr) => console.warn("Could not update callLog alert status:", auditErr));
+      }
+    } catch (e) {
+      console.error("Error in sendBrevoCallAlert:", e);
+    }
+
+    return NextResponse.json({ success: true, logId: logRecord?.id, alertSent });
   } catch (error: any) {
     console.error("Error in /api/track-call:", error);
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

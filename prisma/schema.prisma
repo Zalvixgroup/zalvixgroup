@@ -77,6 +77,9 @@ model Booking {
   bookingStatus      String    @default("Request Confirmed")
   technicianAssigned String?
   alertSentViaBrevo  Boolean   @default(false)
+  alertSentAt        DateTime?
+  alertAttempts      Int       @default(0)
+  alertLastError     String?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
@@ -102,11 +105,13 @@ model Review {
 }
 
 model CallLog {
-  id        String   @id @default(cuid())
-  pageUrl   String   @default("/")
-  source    String   @default("unknown")
-  userIp    String?
-  createdAt DateTime @default(now())
+  id                String   @id @default(cuid())
+  pageUrl           String   @default("/")
+  source            String   @default("unknown")
+  userIp            String?
+  alertSentViaBrevo Boolean  @default(false)
+  alertLastError    String?
+  createdAt         DateTime @default(now())
 
   @@index([createdAt])
   @@index([source])

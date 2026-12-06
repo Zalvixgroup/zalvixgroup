@@ -104,25 +104,42 @@ export async function POST(req: Request) {
       },
     });
 
-    // Non-blocking Brevo Lead Alert + record alert status
-    sendBrevoLeadAlert({
-      bookingId: booking.bookingId,
-      customerName: booking.customerName,
-      phoneNumber: booking.phoneNumber,
-      selectedSubService: booking.selectedSubService,
-      gorakhpurArea: booking.gorakhpurArea,
-      fullAddress: booking.fullAddress,
-      inspectionFee: booking.inspectionFee,
-    })
-      .then((sent) => {
-        if (sent) {
-          return prisma.booking.update({
-            where: { id: booking.id },
-            data: { alertSentViaBrevo: true },
-          });
-        }
-      })
-      .catch((err) => console.error("Brevo notification async failure:", err));
+    // Await Brevo lead alert before returning response so serverless runtimes
+    // do not freeze/abort the in-flight HTTP request, while keeping booking creation resilient.
+    try {
+      const alertResult = await sendBrevoLeadAlert({
+        bookingId: booking.bookingId,
+        customerName: booking.customerName,
+        phoneNumber: booking.phoneNumber,
+        selectedSubService: booking.selectedSubService,
+        gorakhpurArea: booking.gorakhpurArea,
+        fullAddress: booking.fullAddress,
+        inspectionFee: booking.inspectionFee,
+      });
+
+      await prisma.booking.update({
+        where: { id: booking.id },
+        data: {
+          alertSentViaBrevo: alertResult.ok,
+          alertSentAt: alertResult.ok ? new Date() : null,
+          alertAttempts: { increment: Math.max(1, alertResult.attempts) },
+          alertLastError: alertResult.ok
+            ? null
+            : (alertResult.error || "Unknown Brevo dispatch error").slice(0, 500),
+        },
+      });
+    } catch (err) {
+      console.error("Brevo notification dispatch/audit failure:", err);
+      await prisma.booking
+        .update({
+          where: { id: booking.id },
+          data: {
+            alertAttempts: { increment: 1 },
+            alertLastError: (err instanceof Error ? err.message : String(err)).slice(0, 500),
+          },
+        })
+        .catch(() => {});
+    }
 
     return NextResponse.json(
       {

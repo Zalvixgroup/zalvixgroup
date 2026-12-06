@@ -1,3 +1,6 @@
+import { timingSafeEqual } from "crypto";
+import { NextResponse } from "next/server";
+
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
 
 const MAX_STORE_ENTRIES = 5000;
@@ -57,4 +60,58 @@ export function checkRateLimit(
 
   existing.count += 1;
   return true;
+}
+
+/**
+ * Verifies the Bearer token against ADMIN_API_SECRET using constant-time comparison.
+ * Fails closed if ADMIN_API_SECRET is not configured.
+ */
+export function verifyAdminSecret(req: Request): {
+  authorized: boolean;
+  misconfigured: boolean;
+} {
+  const expected = process.env.ADMIN_API_SECRET?.trim();
+  if (!expected) {
+    return { authorized: false, misconfigured: true };
+  }
+
+  const authHeader = req.headers.get("authorization") || "";
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const provided = match?.[1]?.trim();
+
+  if (!provided) {
+    return { authorized: false, misconfigured: false };
+  }
+
+  const expectedBuf = Buffer.from(expected, "utf8");
+  const providedBuf = Buffer.from(provided, "utf8");
+
+  if (expectedBuf.length !== providedBuf.length) {
+    return { authorized: false, misconfigured: false };
+  }
+
+  return {
+    authorized: timingSafeEqual(expectedBuf, providedBuf),
+    misconfigured: false,
+  };
+}
+
+/**
+ * Returns a 503 or 401 NextResponse if admin authorization fails, or null if authorized.
+ */
+export function requireAdminAuth(req: Request): NextResponse | null {
+  const { authorized, misconfigured } = verifyAdminSecret(req);
+  if (misconfigured) {
+    return NextResponse.json(
+      { success: false, error: "ADMIN_API_SECRET is not configured on the server." },
+      { status: 503 }
+    );
+  }
+  if (!authorized) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized" },
+      { status: 401 }
+    );
+  }
+  return null;
 }
