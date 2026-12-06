@@ -118,20 +118,33 @@ export function Footer({ areas = [], categories = [] }: FooterProps) {
               {(areas.length > 0 ? areas : [
                 { name: "Golghar" },
                 { name: "Taramandal" },
-                { name: "Medical College Rd" },
+                { name: "Medical College Road" },
                 { name: "Civil Lines" },
                 { name: "Gorakhnath" },
                 { name: "Rustampur" },
-                { name: "Asuran" },
+                { name: "Asuran Chowk" },
+                { name: "Mohaddipur" },
+                { name: "Kunraghat" },
                 { name: "Shahpur" }
-              ]).map((a) => (
-                <span
-                  key={a.name}
-                  className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400"
+              ])
+                .filter((a) => a.name !== "Other Gorakhpur Area")
+                .slice(0, 18)
+                .map((a) => (
+                  <span
+                    key={a.name}
+                    className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400"
+                  >
+                    {a.name}
+                  </span>
+                ))}
+              {areas.length > 18 && (
+                <Link
+                  href="/#booking-lead-form"
+                  className="px-2 py-1 rounded bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 hover:text-white transition"
                 >
-                  {a.name}
-                </span>
-              ))}
+                  +{areas.length - 19} more areas
+                </Link>
+              )}
             </div>
           </div>
         </div>

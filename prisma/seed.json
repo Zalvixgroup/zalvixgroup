@@ -149,15 +149,74 @@
     ],
     "gorakhpurAreas": [
         { "name": "Golghar", "pincode": "273001", "displayOrder": 1 },
-        { "name": "Taramandal", "pincode": "273010", "displayOrder": 2 },
-        { "name": "Medical College Road", "pincode": "273013", "displayOrder": 3 },
-        { "name": "Civil Lines", "pincode": "273001", "displayOrder": 4 },
-        { "name": "Gorakhnath", "pincode": "273015", "displayOrder": 5 },
-        { "name": "Asuran Chowk", "pincode": "273006", "displayOrder": 6 },
-        { "name": "Rapti Nagar", "pincode": "273003", "displayOrder": 7 },
-        { "name": "Rustampur", "pincode": "273016", "displayOrder": 8 },
-        { "name": "Shahpur", "pincode": "273004", "displayOrder": 9 },
-        { "name": "Buxipur", "pincode": "273001", "displayOrder": 10 },
-        { "name": "Other Gorakhpur Area", "pincode": "273001", "displayOrder": 11 }
+        { "name": "Civil Lines", "pincode": "273001", "displayOrder": 2 },
+        { "name": "Bank Road", "pincode": "273001", "displayOrder": 3 },
+        { "name": "Betiahata", "pincode": "273001", "displayOrder": 4 },
+        { "name": "Bilandpur", "pincode": "273001", "displayOrder": 5 },
+        { "name": "Buxipur", "pincode": "273001", "displayOrder": 6 },
+        { "name": "Alinagar", "pincode": "273001", "displayOrder": 7 },
+        { "name": "Dharamshala Bazar", "pincode": "273001", "displayOrder": 8 },
+        { "name": "Allahadadpur", "pincode": "273001", "displayOrder": 9 },
+
+        { "name": "Airport / A.P. Station", "pincode": "273002", "displayOrder": 10 },
+        { "name": "Kusumhi Bazar", "pincode": "273002", "displayOrder": 11 },
+
+        { "name": "Rapti Nagar", "pincode": "273003", "displayOrder": 12 },
+        { "name": "Arogya Mandir", "pincode": "273003", "displayOrder": 13 },
+
+        { "name": "Basharatpur", "pincode": "273004", "displayOrder": 14 },
+        { "name": "Shahpur", "pincode": "273004", "displayOrder": 15 },
+        { "name": "Ashok Nagar", "pincode": "273004", "displayOrder": 16 },
+
+        { "name": "Gita Press", "pincode": "273005", "displayOrder": 17 },
+        { "name": "Rajghat", "pincode": "273005", "displayOrder": 18 },
+        { "name": "Urdu Bazar / Turkmanpur", "pincode": "273005", "displayOrder": 19 },
+
+        { "name": "Asuran Chowk", "pincode": "273006", "displayOrder": 20 },
+        { "name": "Gita Vatika", "pincode": "273006", "displayOrder": 21 },
+
+        { "name": "Fertilizer Colony / Nakaha", "pincode": "273007", "displayOrder": 22 },
+        { "name": "Bargadwa", "pincode": "273007", "displayOrder": 23 },
+        { "name": "Vikas Nagar", "pincode": "273007", "displayOrder": 24 },
+
+        { "name": "Mohaddipur", "pincode": "273008", "displayOrder": 25 },
+        { "name": "Kunraghat", "pincode": "273008", "displayOrder": 26 },
+        { "name": "AIIMS Gorakhpur", "pincode": "273008", "displayOrder": 27 },
+
+        { "name": "Paidleganj", "pincode": "273009", "displayOrder": 28 },
+        { "name": "Gorakhpur University (DDUGU)", "pincode": "273009", "displayOrder": 29 },
+
+        { "name": "Khorabar", "pincode": "273010", "displayOrder": 30 },
+        { "name": "MMMUT / Singharia", "pincode": "273010", "displayOrder": 31 },
+        { "name": "Deoria Bypass / Rail Vihar", "pincode": "273010", "displayOrder": 32 },
+
+        { "name": "Railway Station / Railway Colony", "pincode": "273012", "displayOrder": 33 },
+
+        { "name": "Medical College Road", "pincode": "273013", "displayOrder": 34 },
+        { "name": "Chargawan", "pincode": "273013", "displayOrder": 35 },
+        { "name": "Gulharia", "pincode": "273013", "displayOrder": 36 },
+        { "name": "Jhungia Bazar", "pincode": "273013", "displayOrder": 37 },
+
+        { "name": "Padri Bazar", "pincode": "273014", "displayOrder": 38 },
+        { "name": "PAC Camp", "pincode": "273014", "displayOrder": 39 },
+        { "name": "Jungle Salikram", "pincode": "273014", "displayOrder": 40 },
+
+        { "name": "Gorakhnath", "pincode": "273015", "displayOrder": 41 },
+        { "name": "Suryakund", "pincode": "273015", "displayOrder": 42 },
+        { "name": "Rajendra Nagar", "pincode": "273015", "displayOrder": 43 },
+        { "name": "Jatepur North", "pincode": "273015", "displayOrder": 44 },
+
+        { "name": "Rustampur", "pincode": "273016", "displayOrder": 45 },
+        { "name": "Transport Nagar", "pincode": "273016", "displayOrder": 46 },
+        { "name": "Nausad", "pincode": "273016", "displayOrder": 47 },
+        { "name": "Bahrampur", "pincode": "273016", "displayOrder": 48 },
+
+        { "name": "Taramandal", "pincode": "273017", "displayOrder": 49 },
+        { "name": "Nauka Vihar / Ramgarh Tal", "pincode": "273017", "displayOrder": 50 },
+
+        { "name": "GIDA", "pincode": "273209", "displayOrder": 51 },
+        { "name": "Sahjanwa", "pincode": "273209", "displayOrder": 52 },
+
+        { "name": "Other Gorakhpur Area", "pincode": "273001", "displayOrder": 99 }
     ]
 }

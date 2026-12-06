@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, Check } from "lucide-react";
 import { trackGtagEvent } from "@/lib/analytics";
+import {
+  groupAreasByPincode,
+  OTHER_AREA_VALUE,
+  resolveFinalArea,
+} from "@/lib/gorakhpur-areas";
 
 interface SubServiceOption {
   id: string;
@@ -38,9 +43,11 @@ export function LeadCaptureForm({
   const [selectedSubService, setSelectedSubService] = useState(
     subServices.length > 0 ? subServices[0].dropdownLabel : ""
   );
+  const areaGroups = useMemo(() => groupAreasByPincode(areas), [areas]);
   const [gorakhpurArea, setGorakhpurArea] = useState(
-    areas.length > 0 ? areas[0].name : "Golghar"
+    areaGroups[0]?.items[0]?.name || "Golghar"
   );
+  const [customArea, setCustomArea] = useState("");
   const [fullAddress, setFullAddress] = useState("");
   const [website, setWebsite] = useState("");
 
@@ -67,6 +74,12 @@ export function LeadCaptureForm({
       return;
     }
 
+    if (gorakhpurArea === OTHER_AREA_VALUE && customArea.trim().length < 2) {
+      setErrorMessage("Please enter your Gorakhpur colony / locality name.");
+      return;
+    }
+
+    const finalArea = resolveFinalArea(gorakhpurArea, customArea);
     setIsLoading(true);
 
     try {
@@ -78,7 +91,7 @@ export function LeadCaptureForm({
           phoneNumber: cleanPhone,
           categoryId,
           selectedSubService,
-          gorakhpurArea,
+          gorakhpurArea: finalArea,
           fullAddress: fullAddress.trim() || null,
           website,
         }),
@@ -93,7 +106,7 @@ export function LeadCaptureForm({
       trackGtagEvent("generate_lead", {
         service_category: categoryName,
         sub_service: selectedSubService,
-        area: gorakhpurArea,
+        area: finalArea,
         booking_id: data.bookingId || "",
       });
 
@@ -194,10 +207,10 @@ export function LeadCaptureForm({
           </div>
         </div>
 
-        {/* Gorakhpur Area Selector */}
+        {/* Gorakhpur Area Selector (Pincode-wise) */}
         <div>
           <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
-            Area / Colony in Gorakhpur *
+            Area / Colony in Gorakhpur (Pincode-wise) *
           </label>
           <select
             value={gorakhpurArea}
@@ -205,13 +218,33 @@ export function LeadCaptureForm({
             required
             className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-900 transition"
           >
-            {areas.map((a) => (
-              <option key={a.id} value={a.name}>
-                {a.name} {a.pincode ? `(${a.pincode})` : ""}
-              </option>
+            {areaGroups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.items.map((a) => (
+                  <option key={a.id} value={a.name}>
+                    {a.name} {a.pincode ? `(${a.pincode})` : ""}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>
+
+        {gorakhpurArea === OTHER_AREA_VALUE && (
+          <div>
+            <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+              Enter Your Colony / Area &amp; Pincode *
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Pipraich Road, 273152"
+              value={customArea}
+              onChange={(e) => setCustomArea(e.target.value)}
+              required
+              className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-900 transition"
+            />
+          </div>
+        )}
 
         {/* Street / Landmark Address (Optional) */}
         <div>

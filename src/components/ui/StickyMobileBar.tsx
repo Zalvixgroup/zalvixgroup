@@ -9,7 +9,10 @@ interface StickyMobileBarProps {
   bookingUrl?: string;
 }
 
-export function StickyMobileBar({ onBookClick, bookingUrl = "/services" }: StickyMobileBarProps) {
+export function StickyMobileBar({
+  onBookClick,
+  bookingUrl = "/#booking-lead-form",
+}: StickyMobileBarProps) {
   const handleScrollToBooking = (e: React.MouseEvent) => {
     if (onBookClick) {
       e.preventDefault();

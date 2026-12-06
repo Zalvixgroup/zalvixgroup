@@ -32,7 +32,13 @@ export function Navbar() {
         </div>
 
         {/* Minimal Actions */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link
+            href="/services"
+            className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-zinc-600 hover:text-zinc-950 font-medium text-xs sm:text-sm transition hover:bg-zinc-100"
+          >
+            All Services
+          </Link>
           <TrackedCallButton
             href="tel:+917307310320"
             source="Navbar Header"
@@ -43,7 +49,7 @@ export function Navbar() {
             <span className="md:hidden">Call</span>
           </TrackedCallButton>
           <Link
-            href="/services"
+            href="/#booking-lead-form"
             className="group flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-950 text-white font-medium text-xs sm:text-sm hover:bg-zinc-800 transition active:scale-[0.98] shadow-sm"
           >
             <span>Book Visit</span>
