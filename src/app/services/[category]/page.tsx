@@ -34,7 +34,10 @@ export async function generateMetadata({
 
     const title = `${category.name} in Gorakhpur | ₹${category.inspectionFee} Inspection Doorstep Service`;
     const description = `${category.aboutDescription || "Doorstep appliance repair across Gorakhpur."} Flat ₹${category.inspectionFee} fee (waived if repaired), 30-day warranty, quick confirmation.`;
-    const imageUrl = category.thumbnailImage || "https://www.zalvixgroup.in/logo.png";
+    const imageUrl =
+      category.thumbnailImage && !category.thumbnailImage.startsWith("data:")
+        ? category.thumbnailImage
+        : "https://www.zalvixgroup.in/logo.png";
     const pageUrl = `https://www.zalvixgroup.in/services/${params.category}`;
 
     return {
@@ -125,7 +128,11 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         {/* Left Column (7 cols): Gallery + Specs */}
         <div className="lg:col-span-7 space-y-8">
           <ImageGallerySlider
-            images={category.galleryImages || [category.thumbnailImage]}
+            images={
+              category.galleryImages?.length
+                ? category.galleryImages
+                : [category.thumbnailImage]
+            }
             title={category.name}
           />
 

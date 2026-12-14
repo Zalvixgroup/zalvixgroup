@@ -79,6 +79,7 @@ export function ServiceSearchFilter({ categories }: ServiceSearchFilterProps) {
                   src={cat.thumbnailImage}
                   alt={cat.name}
                   fill
+                  unoptimized={cat.thumbnailImage?.startsWith("data:")}
                   sizes="(max-width: 768px) 100vw, 176px"
                   className="object-cover group-hover:scale-105 transition duration-500"
                 />

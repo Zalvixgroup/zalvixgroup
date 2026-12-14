@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { StickyMobileBar } from "@/components/ui/StickyMobileBar";
+import { CallNowModal } from "@/components/ui/CallNowModal";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
@@ -136,6 +137,7 @@ export default async function RootLayout({
         )}
       </head>
       <body className="flex flex-col min-h-screen">
+        <CallNowModal />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer areas={areas} categories={categories} />

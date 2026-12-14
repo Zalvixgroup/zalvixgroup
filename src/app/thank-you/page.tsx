@@ -42,6 +42,14 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
     }
   }
 
+  const bookingStatus = booking?.bookingStatus || "Request Confirmed";
+  const isCancelled = bookingStatus === "Cancelled";
+  const isCompleted = bookingStatus === "Completed";
+  const isAssignedOrActive =
+    bookingStatus === "Technician Assigned" ||
+    bookingStatus === "In Progress" ||
+    isCompleted;
+
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-8">
       {/* Top Status */}
@@ -51,14 +59,28 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
         </div>
         <div className="space-y-1">
           <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 block">
-            Booking Received
+            {bookingStatus}
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-zinc-950">
             Thank You, {booking ? booking.customerName : "Customer"}!
           </h1>
           <p className="text-xs sm:text-sm text-zinc-600 max-w-sm mx-auto">
-            Our Gorakhpur coordinator will call your mobile{" "}
-            <span className="font-semibold text-zinc-950">promptly</span> to confirm your doorstep appointment.
+            {isCompleted ? (
+              "Your doorstep appliance service has been marked as completed. Thank you for choosing Zalvix Group!"
+            ) : booking?.technicianAssigned ? (
+              <>
+                Technician{" "}
+                <span className="font-semibold text-zinc-950">
+                  {booking.technicianAssigned}
+                </span>{" "}
+                has been assigned to your request.
+              </>
+            ) : (
+              <>
+                Our Gorakhpur coordinator will call your mobile{" "}
+                <span className="font-semibold text-zinc-950">promptly</span> to confirm your doorstep appointment.
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -68,31 +90,65 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
         <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 block mb-6 text-center">
           Dispatch Timeline
         </span>
-        <div className="grid grid-cols-3 gap-2 relative text-center">
-          <div className="space-y-1.5">
-            <div className="w-8 h-8 mx-auto rounded-full bg-zinc-950 text-white flex items-center justify-center font-bold text-xs">
-              ✓
-            </div>
-            <p className="text-xs font-bold text-zinc-950">Received</p>
-            <span className="text-[10px] text-zinc-400 font-mono">Done</span>
+        {isCancelled ? (
+          <div className="text-center text-xs font-semibold text-zinc-700 py-2">
+            This booking was cancelled. Need to reschedule? Call or WhatsApp us below.
           </div>
+        ) : (
+          <div className="grid grid-cols-3 gap-2 relative text-center">
+            <div className="space-y-1.5">
+              <div className="w-8 h-8 mx-auto rounded-full bg-zinc-950 text-white flex items-center justify-center font-bold text-xs">
+                ✓
+              </div>
+              <p className="text-xs font-bold text-zinc-950">Received</p>
+              <span className="text-[10px] text-zinc-400 font-mono">Done</span>
+            </div>
 
-          <div className="space-y-1.5">
-            <div className="w-8 h-8 mx-auto rounded-full border-2 border-zinc-950 text-zinc-950 flex items-center justify-center font-bold text-xs">
-              2
+            <div className="space-y-1.5">
+              <div
+                className={`w-8 h-8 mx-auto rounded-full flex items-center justify-center font-bold text-xs ${
+                  isAssignedOrActive
+                    ? "bg-zinc-950 text-white"
+                    : "border-2 border-zinc-950 text-zinc-950"
+                }`}
+              >
+                {isAssignedOrActive ? "✓" : "2"}
+              </div>
+              <p className="text-xs font-bold text-zinc-950">
+                {booking?.technicianAssigned ? "Assigned" : "Assigning"}
+              </p>
+              <span className="text-[10px] text-zinc-500 font-mono">
+                {booking?.technicianAssigned || "Quick Callback"}
+              </span>
             </div>
-            <p className="text-xs font-bold text-zinc-950">Assigning</p>
-            <span className="text-[10px] text-zinc-500 font-mono">Quick Callback</span>
-          </div>
 
-          <div className="space-y-1.5">
-            <div className="w-8 h-8 mx-auto rounded-full bg-zinc-100 text-zinc-400 flex items-center justify-center font-bold text-xs">
-              3
+            <div className="space-y-1.5">
+              <div
+                className={`w-8 h-8 mx-auto rounded-full flex items-center justify-center font-bold text-xs ${
+                  isCompleted
+                    ? "bg-zinc-950 text-white"
+                    : bookingStatus === "In Progress"
+                      ? "border-2 border-zinc-950 text-zinc-950"
+                      : "bg-zinc-100 text-zinc-400"
+                }`}
+              >
+                {isCompleted ? "✓" : "3"}
+              </div>
+              <p
+                className={`text-xs font-semibold ${
+                  isCompleted || bookingStatus === "In Progress"
+                    ? "text-zinc-950 font-bold"
+                    : "text-zinc-500"
+                }`}
+              >
+                Doorstep Pay
+              </p>
+              <span className="text-[10px] text-zinc-400 font-mono">
+                {booking?.feeStatus || "Post-Service"}
+              </span>
             </div>
-            <p className="text-xs font-semibold text-zinc-500">Doorstep Pay</p>
-            <span className="text-[10px] text-zinc-400 font-mono">Post-Service</span>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Summary Card */}

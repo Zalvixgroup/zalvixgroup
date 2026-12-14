@@ -24,6 +24,7 @@ export function ImageGallerySlider({ images, title }: ImageGallerySliderProps) {
           alt={title}
           fill
           priority
+          unoptimized={selectedImage.startsWith("data:")}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
           className="object-cover"
         />
@@ -50,6 +51,7 @@ export function ImageGallerySlider({ images, title }: ImageGallerySliderProps) {
                 src={img}
                 alt={`${title} thumbnail ${idx + 1}`}
                 fill
+                unoptimized={img.startsWith("data:")}
                 sizes="80px"
                 className="object-cover"
               />
